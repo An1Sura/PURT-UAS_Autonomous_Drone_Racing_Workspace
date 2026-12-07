@@ -6,7 +6,11 @@ out=$root/artifacts/rate-matched-full-20261113
 mkdir -p "$out"
 cp "$root/src/cerebri_rdd2/target/release/xtask" "$out/xtask"
 jq '.timing={matched_hz:1600,command_delivery:"latest 250 Hz command on 625 us sensor boundaries",scope:"simulation scheduling experiment"} | .controller.feedforward="off" | .tuning={probe_event:0} | .stacks.betaflight.motor_protocol="DSHOT600" | .stacks.betaflight.pid_process_denom=1 | .qualification.status="step_response_diagnostic_not_speed_qualification" | .stacks.cognipilot.motor_protocol="DSHOT600_VIRTUAL" | .actuator_model={encoding:"shared unidirectional DShot frame codec",telemetry:false,electrical_timing:"not simulated"}' "$root/artifacts/arm-speed-cognipilot-hardened-20261106/confirm-33-harsh-1/config.json" > "$out/config.json"
+# Match the literal placeholder in the TOML template.
+# shellcheck disable=SC2016
 sed 's|${ADR_WORKSPACE}/artifacts/protocol-study-target/release/xtask|${ADR_WORKSPACE}/artifacts/rate-matched-full-20261113/xtask|' "$root/artifacts/betaflight-protocol-study.toml" > "$out/betaflight.toml"
+# Match the literal placeholder in the TOML template.
+# shellcheck disable=SC2016
 sed 's|${CEREBRI_RDD2_ROOT}/target/release/xtask|${ADR_WORKSPACE}/artifacts/rate-matched-full-20261113/xtask|' "$root/fastdyn/cognipilot/flight.toml" > "$out/cognipilot.toml"
 export ADR_WORKSPACE=$root RDD2_WORKSPACE_ROOT=$root CEREBRI_RDD2_ROOT=$root/src/cerebri_rdd2
 export RDD2_SHARED_CONFIG=$out/config.json
