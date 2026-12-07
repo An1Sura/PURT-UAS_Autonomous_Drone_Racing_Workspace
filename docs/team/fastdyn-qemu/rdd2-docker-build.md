@@ -232,7 +232,4 @@ At this checkout, `tools/modelica_models_cli.py` was absent and
 `modelica-models` was not on PATH. Instructions for newer CLI revisions should
 not be substituted without checking the source revision.
 
-A successful export must still be followed by checking whether generated C
-requires compilation and verifying the resulting shared library's architecture.
-The directory name `x86_64-linux` alone is insufficient: Pierson's guide reports
-an ARM64 library under that name. Inspect binaries using `file`.
+
