@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is CogniPilot faster than Betaflight?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <nav aria-label="Pages">
+    <a href="index.html" aria-current="page">The answer so far</a>
+    <a href="results.html">Explore the results</a>
+    <a href="why.html">Why one might be faster</a>
+    <a href="plan.html">Plan and risks</a>
+  </nav>
+</header>
+
+<main id="main">
+  <h1>Is CogniPilot faster than Betaflight?</h1>
+
+  <div class="answer">
+    <p>With tilt lead on, no. The two stacks tie at 33 seconds.</p>
+    <p>Both pass 33 s on all 15 runs, and both fail at 32 s. The tilt-lead-off tests, which could separate them, have not been flown yet.</p>
+  </div>
+
+  <h2>What do we know so far?</h2>
+  <div class="cards">
+    <section class="panel">
+      <h3>Betaflight, lead on</h3>
+      <p class="big">33 s</p>
+      <p>All 15 runs met the tracking limits. 13 of 15 landed. The one flight at 32 s missed the 0.75 m limit, at 0.771 m.</p>
+    </section>
+    <section class="panel">
+      <h3>CogniPilot, lead on</h3>
+      <p class="big">33 s</p>
+      <p>All 15 runs met the tracking limits and all 15 landed. At 32 s, 2 of 15 passed. Most of the others missed by 2 to 7 mm.</p>
+    </section>
+    <section class="panel">
+      <h3>Verdict under the rule</h3>
+      <p class="big">Tie</p>
+      <p>Indistinguishable at 1 s resolution. CogniPilot's largest error was 8 to 25 mm lower than Betaflight's in all 11 distinct matched flights. That is a measured margin, not a faster lap.</p>
+    </section>
+  </div>
+
+  <h2>What could change the answer?</h2>
+  <p>Tilt lead off. At 33 s, CogniPilot's five lead-off flights had a largest error of 0.48 m, against 0.71 m with lead on. That leaves room for shorter laps. Nobody has searched for them yet. Betaflight has never flown lead off on this test bed.</p>
+
+  <h2>What does "faster" mean here?</h2>
+  <p>It means the shortest <strong>planned</strong> lap that a drone's flight software can follow while staying within limits. It is not a race time, and it is not how fast a computer runs.</p>
+  <p>Both stacks fly the same 47-metre figure-eight in a computer simulation. A lap time counts only if all 15 test runs meet every limit:</p>
+  <ul>
+    <li>The typical error stays below 0.35 m.</li>
+    <li>The largest error stays below 0.75 m.</li>
+    <li>The drone never reaches its tilt limit.</li>
+    <li>The drone covers the whole course in the right order.</li>
+  </ul>
+  <p>Each stack uses the better of two settings: tilt lead on or tilt lead off. Equal times are a tie. We report landing separately. The full rule is in <code>docs/results/arm-speed/speed-rule.json</code>. It was written after the lead-on results were known, so only the lead-off tests are scored blind.</p>
+
+  <h2>Does landing change the answer?</h2>
+  <p>Choose a way of scoring. The results are for tilt lead on.</p>
+  <div class="panel">
+    <div class="controls" role="group" aria-label="Scoring method">
+      <button type="button" id="score-track" aria-pressed="true">Tracking only</button>
+      <button type="button" id="score-full" aria-pressed="false">Tracking and landing</button>
+    </div>
+    <p class="big" id="score-result" aria-live="polite"></p>
+    <p id="score-note"></p>
+  </div>
+  <p>Be careful with the landing result. In one matched test, Betaflight's landing failure went away when only its motor protocol changed. With the PWM protocol we chose, its control loop ran at 500 times a second. With OneShot125 it ran at 2000 times a second and landed. The landing difference may come from our setup, not from Betaflight.</p>
+
+  <h2>What are the limits of these results?</h2>
+  <ul>
+    <li>Every result comes from a simulation. None of it describes real hardware timing.</li>
+    <li>"Betaflight" here is a proposed port to this chip, running with a simulation adapter.</li>
+    <li>The noise levels are assumed. They are not measured from a real drone.</li>
+    <li>Results apply only to the lap times we tested.</li>
+    <li>This is an exploratory result, not a qualified ranking. Gain retesting on this chip and some command checks are still open.</li>
+  </ul>
+
+  <h2>Where can I go next?</h2>
+  <div class="cards">
+    <div class="panel"><a class="card-link" href="results.html">Explore the results</a><p>See all 108 flights from both stacks. Change the error limit and see what happens.</p></div>
+    <div class="panel"><a class="card-link" href="why.html">Why one might be faster</a><p>See how each stack follows tilt commands, and why tilt lead matters more than the stack.</p></div>
+    <div class="panel"><a class="card-link" href="plan.html">Plan and risks</a><p>See what is done, what is left, and the open problems.</p></div>
+  </div>
+
+  <h2>What do these words mean?</h2>
+  <details><summary>Stack</summary><p>The flight software on the drone. Here, the stacks are CogniPilot and Betaflight.</p></details>
+  <details><summary>Typical error (RMS)</summary><p>A kind of average of how far the drone was from where it should have been at each moment. RMS stands for root mean square.</p></details>
+  <details><summary>Largest error</summary><p>The farthest the drone got from where it should have been at any one moment. A drone that is on the path but late still counts as being in error.</p></details>
+  <details><summary>Tilt lead</summary><p>An extra tilt command that tries to start a turn slightly early. It can be on or off.</p></details>
+  <details><summary>Gain K</summary><p>A setting for how strongly the drone corrects its tilt. Both stacks use K = 6 per second.</p></details>
+  <details><summary>Confirmation</summary><p>A set of 15 runs at one lap time, using three noise levels and five random seeds. The five no-noise runs give the same result, so there are 11 distinct flights.</p></details>
+  <details><summary>Motor protocol</summary><p>How the flight software sends commands to the motors. In this simulation, Betaflight's choice of protocol also set how often its control loop ran.</p></details>
+
+  <h2>How did we write these pages?</h2>
+  <p>We wrote these pages using the four principles of plain language in ISO 24495-1:2023:</p>
+  <ul>
+    <li><strong>Relevant:</strong> each page starts with the answer readers came for.</li>
+    <li><strong>Findable:</strong> headings are questions, and every page has the same menu.</li>
+    <li><strong>Understandable:</strong> sentences are short, and technical words are explained above.</li>
+    <li><strong>Usable:</strong> each chart has a table with the same data, and readers can test the numbers themselves.</li>
+  </ul>
+  <p class="muted small">This describes how we wrote these pages. Nobody has audited them against the standard.</p>
+</main>
+
+<footer>Data from the repository as of 2026-11-12. Simulation only.</footer>
+
+<script src="data.js"></script>
+<script>
+  const track = document.getElementById("score-track");
+  const full = document.getElementById("score-full");
+  const result = document.getElementById("score-result");
+  const note = document.getElementById("score-note");
+
+  function show(needLanding) {
+    track.setAttribute("aria-pressed", String(!needLanding));
+    full.setAttribute("aria-pressed", String(needLanding));
+    const parts = ["bf", "cp"].map((stack) => {
+      const lap = shortestConfirmed(stack, MAX_LIMIT, needLanding);
+      return `${STACK_NAME[stack]}: ${lap ? lap + " s" : "no qualifying time"}`;
+    });
+    result.textContent = parts.join(" · ");
+    note.textContent = needLanding
+      ? "Betaflight had at least one harsh-noise flight that ended still armed at every lap time it confirmed (33, 34, 35 and 40 s). All 15 CogniPilot runs at 33 s landed."
+      : "Both stacks met the tracking limits on all 15 runs at 33 s. Under the rule this is a tie.";
+  }
+
+  track.addEventListener("click", () => show(false));
+  full.addEventListener("click", () => show(true));
+  show(false);
+</script>
+</body>
+</html>

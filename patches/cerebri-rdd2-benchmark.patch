@@ -1142,7 +1142,7 @@ index b00a950..7c60466 100644
 +    }
 +}
 diff --git a/xtask/src/shared_memory.rs b/xtask/src/shared_memory.rs
-index f5c82b8..2002247 100644
+index f5c82b8..52c7405 100644
 --- a/xtask/src/shared_memory.rs
 +++ b/xtask/src/shared_memory.rs
 @@ -12,7 +12,7 @@ use synapse_fbs::topic;
@@ -1193,7 +1193,46 @@ index f5c82b8..2002247 100644
              ptr::copy_nonoverlapping(&inputs.gnss_fix, ptr::addr_of_mut!((*shared).gnss_fix), 1);
              ptr::copy_nonoverlapping(
                  &inputs.waypoint_plan,
-@@ -249,7 +258,11 @@ impl Transport {
+@@ -205,17 +214,25 @@ impl Transport {
+         unsafe { &*ptr::addr_of!((*shared).input_sequence) }
+             .store(self.sequence, Ordering::Release);
+ 
+-        let deadline = Instant::now() + timeout;
++        let started = Instant::now();
++        let deadline = started + timeout;
+         let mut spins = 0_u32;
+         while unsafe { &*ptr::addr_of!((*shared).response_sequence) }.load(Ordering::Acquire)
+             != self.sequence
+         {
+             spins = spins.wrapping_add(1);
+             if spins.is_multiple_of(65_536) {
++                // A response can arrive between the loop condition and this
++                // deadline check. Recheck before classifying a stalled exchange.
+                 if Instant::now() >= deadline {
++                    if unsafe { &*ptr::addr_of!((*shared).response_sequence) }
++                        .load(Ordering::Acquire) == self.sequence {
++                        break;
++                    }
+                     bail!(
+-                        "timed out waiting for shared-memory response {}",
+-                        self.sequence
++                        "timed out waiting for shared-memory response {} after {:?}; observed response {}",
++                        self.sequence, started.elapsed(),
++                        unsafe { &*ptr::addr_of!((*shared).response_sequence) }.load(Ordering::Acquire)
+                     );
+                 }
+                 // Mostly-hot spinning keeps exchange latency low; this
+@@ -227,6 +244,9 @@ impl Transport {
+             }
+         }
+ 
++        if started.elapsed() >= Duration::from_secs(2) {
++            eprintln!("lockstep host wait recovered: sequence={} wall_wait={:?}; simulated time was not advanced during wait", self.sequence, started.elapsed());
++        }
+         let mut pwm = topic::PwmSignalOutputsData::default();
+         let mut health = topic::VehicleHealthData::default();
+         let mut odometry = topic::OdometryEstimateData::default();
+@@ -249,7 +269,11 @@ impl Transport {
                  1,
              );
          }
@@ -1205,7 +1244,7 @@ index f5c82b8..2002247 100644
              motor_command: protocol::motor_output(&pwm.0)?,
              flight_state: protocol::flight_state(&health.0)?,
              odometry_estimate: odometry,
-@@ -265,7 +278,7 @@ impl Drop for Transport {
+@@ -265,7 +289,7 @@ impl Drop for Transport {
      }
  }
  
@@ -1214,7 +1253,7 @@ index f5c82b8..2002247 100644
  
  #[cfg(test)]
  mod tests {
-@@ -274,7 +287,7 @@ mod tests {
+@@ -274,7 +298,7 @@ mod tests {
  
      #[test]
      fn layout_matches_firmware_abi() {
@@ -1223,7 +1262,7 @@ index f5c82b8..2002247 100644
          assert_eq!(align_of::<SharedLayout>(), 8);
          assert_eq!(offset_of!(SharedLayout, inertial_sample), 16);
          assert_eq!(offset_of!(SharedLayout, manual_control), 56);
-@@ -288,6 +301,8 @@ mod tests {
+@@ -288,6 +312,8 @@ mod tests {
          assert_eq!(offset_of!(SharedLayout, odometry_estimate), 856);
          assert_eq!(offset_of!(SharedLayout, planner_reference), 1088);
          assert_eq!(offset_of!(SharedLayout, mission_status), 1144);
@@ -1232,7 +1271,7 @@ index f5c82b8..2002247 100644
      }
  
      #[test]
-@@ -396,14 +411,14 @@ mod tests {
+@@ -396,14 +422,14 @@ mod tests {
              .shared()
              .magic
              .store(RDD2_LOCKSTEP_MAGIC, Ordering::Release);
@@ -1553,10 +1592,9 @@ index 0000000..b94b49c
 +}
 diff --git a/xtask/src/betaflight_fastdyn.rs b/xtask/src/betaflight_fastdyn.rs
 new file mode 100644
-index 0000000..ad9f569
 --- /dev/null
 +++ b/xtask/src/betaflight_fastdyn.rs
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,102 @@
 +//! ARM firmware transport for the existing Betaflight benchmark packet ABI.
 +//! The firmware uses simulated I/O; this is not a peripheral latency benchmark.
 +use anyhow::{Context, Result, ensure};
@@ -1592,11 +1630,12 @@ index 0000000..ad9f569
 +        let bytes=fs::read(binary)?; let elf=object::File::parse(bytes.as_slice())?;
 +        let symbol=elf.symbol_by_name("adr_fastdyn_shared").context("missing ARM benchmark transport symbol")?;
 +        let offset=symbol.address().checked_sub(0x20000000).context("mailbox must be in SRAM")? as usize;
-+        ensure!(offset%64==0 && offset+4888<=128*1024,"invalid SRAM mailbox layout");
++        ensure!(offset%64==0 && offset.checked_add(4888).is_some(),"invalid SRAM mailbox layout");
++        let required_len = offset + 4888;
 +        let deadline=Instant::now()+Duration::from_secs(60);
 +        let file=loop {
 +            if let Ok(file)=fs::OpenOptions::new().read(true).write(true).open(memory) {
-+                if file.metadata()?.len()>=128*1024 { break file; }
++                if file.metadata()?.len() >= required_len as u64 { break file; }
 +            }
 +            ensure!(Instant::now()<deadline,"QEMU SRAM file not ready");
 +            thread::sleep(Duration::from_millis(2));
@@ -4754,10 +4793,9 @@ index 0000000..9b24791
 +unsigned shared_abi_version(void) { return 2; }
 diff --git a/xtask/src/shared_sil.rs b/xtask/src/shared_sil.rs
 new file mode 100644
-index 0000000..8d44934
 --- /dev/null
 +++ b/xtask/src/shared_sil.rs
-@@ -0,0 +1,1202 @@
+@@ -0,0 +1,1234 @@
 +//! Real firmware, one generated position loop, one timed course, one FMI plant.
 +use crate::{
 +    benchmark::{FlightStackAdapter, PilotCommand, SensorFrame, SyntheticGnss},
@@ -4977,6 +5015,24 @@ index 0000000..8d44934
 +    _child: Option<ChildGuard>,
 +    arm: Option<crate::betaflight_fastdyn::ArmTransport>,
 +}
++fn bf_motor_cli(cfg: &Value) -> Result<String> {
++    let profile = &cfg["stacks"]["betaflight"];
++    let protocol = if profile["motor_protocol"].is_null() { "PWM" } else {
++        profile["motor_protocol"].as_str().context("motor protocol must be a string")?
++    };
++    // Both use the existing analog 1000..2000 output normalization. DShot
++    // has different endpoints and is deliberately not accepted here.
++    ensure!(matches!(protocol, "PWM" | "ONESHOT125"), "unsupported virtual motor protocol");
++    let mut command = format!("set motor_pwm_protocol = {protocol}\n");
++    if !profile["pid_process_denom"].is_null() {
++        let denom = profile["pid_process_denom"].as_u64().context("integer PID denominator required")?;
++        ensure!((1..=16).contains(&denom), "PID denominator outside 1..16");
++        command.push_str(&format!("set pid_process_denom = {denom}\n"));
++    }
++    // Normal Betaflight configuration validation still applies protocol limits.
++    Ok(command)
++}
++
 +impl Bf {
 +    fn open(binary: &Path, out: &Path, cfg: &Value) -> Result<Self> {
 +        let socket = UdpSocket::bind("127.0.0.1:9002")
@@ -5010,7 +5066,9 @@ index 0000000..8d44934
 +        }
 +        if let Some(memory) = std::env::var_os("RDD2_BETAFLIGHT_FASTDYN_MEMORY") {
 +            config = config.replace("set mag_hardware = NONE\n", ""); // Magnetometer is absent in this board build.
-+            config.push_str("feature -RX_SERIAL\nfeature -RX_PPM\nfeature -RX_PARALLEL_PWM\nfeature RX_MSP\nfeature -OSD\nset motor_pwm_protocol = PWM\nset baro_hardware = NONE\nset blackbox_device = NONE\n");
++            config.push_str("feature -RX_SERIAL\nfeature -RX_PPM\nfeature -RX_PARALLEL_PWM\nfeature RX_MSP\nfeature -OSD\n");
++            config.push_str(&bf_motor_cli(cfg)?);
++            config.push_str("set baro_hardware = NONE\nset blackbox_device = NONE\n");
 +            fs::write(out.join("config.txt"), &config)?;
 +            let arm=crate::betaflight_fastdyn::ArmTransport::open(Path::new(&memory),binary,&config)?;
 +            return Ok(Self { socket:None, _child:None, arm:Some(arm) });
@@ -5470,7 +5528,8 @@ index 0000000..8d44934
 +                            square_plan: None,
 +                            reference: None,
 +                        },
-+                        Duration::from_secs(if tick == 5 { 30 } else { 2 }),
++                        // Host liveness watchdog, not a firmware deadline: tolerate VM scheduling stalls.
++                        Duration::from_secs(30),
 +                    )?;
 +                    motors = response.motors;
 +                    armed = response.diagnostics.flight_state.armed;
@@ -5656,6 +5715,17 @@ index 0000000..8d44934
 +}
 +#[cfg(test)]
 +mod tests {
++    #[test]
++    fn virtual_motor_protocol_keeps_analog_units_and_valid_denominator() {
++        assert_eq!(super::bf_motor_cli(&serde_json::json!({})).unwrap(), "set motor_pwm_protocol = PWM\n");
++        assert!(super::bf_motor_cli(&serde_json::json!({"stacks":{"betaflight":{"motor_protocol":"DSHOT600"}}})).is_err());
++        assert!(super::bf_motor_cli(&serde_json::json!({"stacks":{"betaflight":{"motor_protocol":125}}})).is_err());
++        for denominator in [0,17] {
++            assert!(super::bf_motor_cli(&serde_json::json!({"stacks":{"betaflight":{"pid_process_denom":denominator}}})).is_err());
++        }
++        let command=super::bf_motor_cli(&serde_json::json!({"stacks":{"betaflight":{"motor_protocol":"ONESHOT125","pid_process_denom":1}}})).unwrap();
++        assert!(command.contains("ONESHOT125") && command.contains("pid_process_denom = 1"));
++    }
 +    use super::*;
 +    #[test]
 +    fn tilt_lead_preserves_rate_identity_and_disengages() {
@@ -6158,10 +6228,9 @@ index 0000000..4c78abd
 +}
 diff --git a/xtask/src/speed_sweep.rs b/xtask/src/speed_sweep.rs
 new file mode 100644
-index 0000000..d44422c
 --- /dev/null
 +++ b/xtask/src/speed_sweep.rs
-@@ -0,0 +1,358 @@
+@@ -0,0 +1,396 @@
 +//! Fixed-accuracy speed sweep with retained failures and five-seed confirmation.
 +use anyhow::{Context, Result, ensure};
 +use serde_json::{Value, json};
@@ -6213,6 +6282,17 @@ index 0000000..d44422c
 +        json!({"ordered_quadrants":gate,"returned_to_center":returned,"extra_lap":extra,"extents_covered":extent,"center_tolerance_m":0.75,"completion_timestamp_s":finish,"passed":gate==4&&returned&&extent&&!extra}),
 +    )
 +}
++fn valid_flight_outcome(report: &Value, expected_end: f64) -> bool {
++    let error = report["error"].as_str();
++    if error.is_some_and(|e| e.starts_with("PURT envelope abort") || e.starts_with("tilt abort")) {
++        return true; // A measured safety-envelope violation is a flight failure.
++    }
++    let known_gate = error.is_none() || error.is_some_and(|e|
++        e == "no valid armed self-level flight" || e == "landing/disarm/motor-stop not verified"
++        || e == "commissioning accuracy threshold exceeded" || e.starts_with("tilt command reached clamp"));
++    known_gate && report["simulated_seconds"].as_f64().is_some_and(|t|
++        t.is_finite() && (t - expected_end).abs() <= 0.011)
++}
 +fn flight(
 +    a: &[OsString],
 +    cfg: &Value,
@@ -6225,24 +6305,39 @@ index 0000000..d44422c
 +    fs::write(&path, serde_json::to_vec_pretty(cfg)?)?;
 +    let out = root.join(id);
 +    let log = File::create(root.join(format!("{id}.log")))?;
-+    let status = Command::new(std::env::current_exe()?)
-+        .arg("shared-sil")
-+        .arg(path)
-+        .args(&a[1..5])
-+        .arg(&out)
-+        .arg("figure-eight")
-+        .arg(seed.to_string())
-+        .arg(noise)
-+        .stdout(log.try_clone()?)
-+        .stderr(log)
-+        .status()?;
++    // Optional ARM backend: the existing FastDyn configuration owns QEMU and
++    // invokes the same shared-sil command as a supervised mission helper.
++    let mut command = if let Some(config) = std::env::var_os("RDD2_SPEED_FASTDYN_CONFIG") {
++        let executable = std::env::var_os("RDD2_SPEED_FASTDYN_EXECUTABLE")
++            .context("RDD2_SPEED_FASTDYN_EXECUTABLE required for ARM sweep")?;
++        let mut c = Command::new(executable);
++        c.arg("run").arg("-c").arg(config).arg("-o").arg(root.join(format!("{id}-runtime")))
++            .env("RDD2_SHARED_CONFIG", &path)
++            .env("RDD2_SHARED_PLANT", &a[1])
++            .env("RDD2_SHARED_LIBRARY", &a[2])
++            .env("ADR_FLIGHT_OUTPUT", &out)
++            .env("ADR_FLIGHT_SHAPE", "figure-eight")
++            .env("ADR_SEED", seed.to_string())
++            .env("ADR_NOISE", noise)
++            .env("ADR_MEMORY_DIR", root.join(format!("{id}-ram")))
++            .env("FASTDYN_QEMU_MEMORY_DIR", root.join(format!("{id}-ram")))
++            .env_remove("PYTHONPATH").env_remove("PYTHONHOME");
++        c
++    } else {
++        let mut c = Command::new(std::env::current_exe()?);
++        c.arg("shared-sil").arg(&path).args(&a[1..5]).arg(&out)
++            .arg("figure-eight").arg(seed.to_string()).arg(noise);
++        c
++    };
++    let status = command.stdout(log.try_clone()?).stderr(log).status()?;
 +    let report: Value = serde_json::from_slice(&fs::read(out.join("report.json"))?)?;
 +    let geo = geometry(
 +        &out.join("trajectory.csv"),
 +        25.,
 +        25. + cfg["course"]["lap_time_s"].as_f64().context("lap")?,
 +    )?;
-+    let record = json!({"id":id,"passed":status.success()&&geo["passed"]==true,"geometry":geo,"report":report,"config":cfg});
++    let complete = valid_flight_outcome(&report, 43. + cfg["course"]["lap_time_s"].as_f64().context("lap")?);
++    let record = json!({"id":id,"passed":complete&&status.success()&&report["passed"]==true&&geo["passed"]==true,"valid_flight_outcome":complete,"classification":if complete {"flight_outcome"} else {"incomplete_execution"},"geometry":geo,"report":report,"config":cfg});
 +    fs::write(
 +        out.join("speed-report.json"),
 +        serde_json::to_vec_pretty(&record)?,
@@ -6259,6 +6354,10 @@ index 0000000..d44422c
 +        "{id}: {} RMS {} max {}",
 +        record["passed"], report["tracking_rms_m"], report["tracking_max_m"]
 +    );
++    if !complete {
++        fs::write(root.join("blocked.json"), serde_json::to_vec_pretty(&json!({"status":"blocked_incomplete_execution","attempt":id,"report":out.join("report.json"),"reason":"Incomplete execution must be diagnosed and rerun; it is not a speed boundary","error":report["error"]}))?)?;
++        anyhow::bail!("incomplete execution in {id}; diagnostic retained; no speed boundary inferred");
++    }
 +    Ok(record)
 +}
 +fn save(root: &Path, all: &[Value]) -> Result<()> {
@@ -6283,11 +6382,11 @@ index 0000000..d44422c
 +        a.len() == 6,
 +        "shared-sil-speed CONFIG PLANT LIB BINARY STACK NEW_OUTPUT [MODE]"
 +    );
-+    let root = PathBuf::from(&a[5]);
++    let root = std::path::absolute(PathBuf::from(&a[5]))?;
 +    ensure!(!root.exists(), "preserve attempts");
 +    fs::create_dir_all(&root)?;
 +    let mut cfg: Value = serde_json::from_slice(&fs::read(&a[0])?)?;
-+    let rule = json!({"coarse_lap_seconds":[40,35,30,25,22,20,18,16,14,12,10],"stop_coarse":"first failed flight; no monotonic-global-optimum claim","refinement_seconds":1,"rms_limit_m":0.35,"max_limit_m":0.75,"confirmation_noise":["none","realistic","harsh"],"confirmation_seeds":[1,2,3,4,5],"required_passes":15,"fallback":"next slower tested candidate when any confirmation fails","ff_mode":mode,"opposite_mode_comparator":"five realistic-noise seeds at selected lap time","geometry":"four ordered quadrants, +/-4.25m extents, center return within0.75m, no second lap","qualification":"shortest confirmed reference duration in tested grid; not physical maximum speed"});
++    let rule = json!({"coarse_lap_seconds":[40,35,30,25,22,20,18,16,14,12,10],"stop_coarse":"first failed flight; no monotonic-global-optimum claim","refinement_seconds":1,"rms_limit_m":0.35,"max_limit_m":0.75,"confirmation_noise":["none","realistic","harsh"],"confirmation_seeds":[1,2,3,4,5],"required_passes":15,"fallback":"next slower tested candidate when any confirmation fails","backend":if std::env::var_os("RDD2_SPEED_FASTDYN_CONFIG").is_some(){"FastDyn/QEMU ARM"}else{"native Linux"},"ff_mode":mode,"opposite_mode_comparator":"five realistic-noise seeds at selected lap time","geometry":"four ordered quadrants, +/-4.25m extents, center return within0.75m, no second lap","qualification":"shortest confirmed reference duration in tested grid; not physical maximum speed"});
 +    fs::write(
 +        root.join("predeclared-rule.json"),
 +        serde_json::to_vec_pretty(&rule)?,
@@ -6382,6 +6481,14 @@ index 0000000..d44422c
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
++    #[test]
++    fn incomplete_execution_is_not_a_speed_boundary() {
++        assert!(!valid_flight_outcome(&json!({"error":"response timeout","simulated_seconds":39.63925}),78.));
++        assert!(!valid_flight_outcome(&json!({"error":null,"simulated_seconds":39.63925}),78.));
++        assert!(valid_flight_outcome(&json!({"error":"landing/disarm/motor-stop not verified","simulated_seconds":78.,"passed":false}),78.));
++        assert!(valid_flight_outcome(&json!({"error":"tilt abort 46 deg","simulated_seconds":30.,"passed":false}),78.));
++        assert!(valid_flight_outcome(&json!({"error":null,"simulated_seconds":78.,"passed":true}),78.));
++    }
 +    #[test]
 +    fn geometry_rejects_hover_and_half_course() {
 +        let path = std::env::temp_dir().join(format!("adr-geometry-{}.csv", std::process::id()));
