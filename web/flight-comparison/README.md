@@ -32,7 +32,7 @@ These are reported measurements from pinned revisions of `pdarlin/cerebri_rdd2` 
 
 `#next` starts with CogniPilot Acro flight measurements and continues through matched bench timing, vehicle/replay validation and a fresh frozen-protocol speed sweep. Timing-path changes, delay compensation, same-rule tuning, drag compensation and integration methods are explicitly proposed experiments. Existing controller equations, flight scores and simulation artifacts are unchanged by this website update.
 
-`npm test` verifies source hashes, exact table transcriptions, missing-data handling and experiment provenance alongside the existing simulation audits. `qa/hardware-timing.cjs` checks the metric selector, local evidence downloads, route labels, final navigation item and desktop/mobile layouts. Set `PLAYWRIGHT_MODULE` and `CHROME_PATH` when using a separately installed browser runtime; `BENCHMARK_URL` selects a preview or published site.
+`npm test` verifies source hashes, exact table transcriptions, missing-data handling and experiment provenance alongside the existing simulation audits. `qa/hardware-timing.cjs` checks the metric selector, local evidence downloads, scope descriptions, final navigation item and desktop/mobile layouts. Set `PLAYWRIGHT_MODULE` and `CHROME_PATH` when using a separately installed browser runtime; `BENCHMARK_URL` selects a preview or published site.
 
 ## Dataset and provenance
 
