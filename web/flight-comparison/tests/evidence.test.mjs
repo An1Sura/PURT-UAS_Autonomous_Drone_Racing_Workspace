@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {evidenceClaims, evidenceManifest, chartEvidence, flightRecordsHTML} from '../public/evidence-links.js';
 import {nav} from '../public/content.js';
+import {hardwareSections} from '../public/hardware-timing.js';
 const d=JSON.parse(fs.readFileSync(new URL('../public/data/dataset.json',import.meta.url)));
 const read=id=>JSON.parse(fs.readFileSync(new URL('../public/'+d.evidence[id].path,import.meta.url)));
 
-test('Every section has scoped evidence and every claim resolves to an identified artifact',()=>{
+test('Every simulation section has scoped evidence and every claim resolves to an identified artifact',()=>{
   const m=evidenceManifest(d);
-  for(const [section] of nav.filter(([id])=>id!=='references'))assert.ok(m.claims.some(c=>c.sections.includes(section)),section);
+  for(const [section] of nav.filter(([id])=>id!=='references'&&!hardwareSections.includes(id)))assert.ok(m.claims.some(c=>c.sections.includes(section)),section);
   for(const c of m.claims){assert.ok(c.method&&c.limits&&c.kind,c.id);assert.ok(c.sources.length);for(const s of c.sources){assert.ok(s.locator);assert.match(s.sha256,/^[a-f0-9]{64}$/);assert.ok(s.path.startsWith('data/'));}}
   const missing=structuredClone(d);delete missing.evidence['matched-protocol'];assert.throws(()=>evidenceManifest(missing),/Missing evidence/);
 });

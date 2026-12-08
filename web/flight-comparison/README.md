@@ -1,6 +1,6 @@
 # CogniPilot for Autonomous Drone Racing
 
-**Simulation-only comparison of CogniPilot and Betaflight.** The website displays recorded ARM firmware runs in FastDyn/QEMU using a shared Rumoca plant. It does not connect to a live drone. The existing Acro game and original simulation pages remain separate. Publication was authorized on November 21, 2026.
+**CogniPilot and Betaflight comparison with separate simulation and hardware evidence.** The website displays recorded ARM firmware runs in FastDyn/QEMU using a shared Rumoca plant, plus source-reported physical TROPIC timing measurements. It does not connect to a live drone. The existing Acro game and original simulation pages remain separate. Simulation publication was authorized on November 21, 2026; hardware timing and next-step pages were requested on December 8.
 
 ## Open locally
 
@@ -14,7 +14,7 @@ The browser renders **recorded firmware trajectories**. It does not run Betaflig
 
 ## What is implemented
 
-- Twelve comparison sections, light layout, official stack logos, persistent project GitHub link.
+- Fourteen sections, light layout, official stack logos, persistent project GitHub link. Hardware timing is a separate page; Next steps is last.
 - New paired 40 s figure-eight recordings on the comparison page, selectable tilt lead off/on, with recorded takeoff and landing through 83 s. Playback uses actual telemetry timestamps and never substitutes display interpolation for scoring.
 - Historical 33 s recordings remain available separately, with recorded orientations, takeoff/landing, orbit/top/follow cameras, timeline and speed controls.
 - 108 historical campaign attempts (42 CogniPilot and 66 Betaflight PWM), including failures; six matched-rate step diagnostics as a separate family.
@@ -23,6 +23,16 @@ The browser renders **recorded firmware trajectories**. It does not run Betaflig
 - Four-stage qualification gates, a frozen matched-flight protocol and clearly labeled optimization-proposal export. These exports do not execute experiments.
 - Mathematical explanation, interactive tilt-lead algebra, independent numerical unit checks.
 - Statistics comparison with paired values, signed differences, response graphs and metric definitions. The paper is hidden; its draft is retained in `archive/` and `qa/`.
+
+## Hardware timing and next steps · December 8
+
+`#timing` displays the continuous DShot/acquisition-marker comparison, four SystemView scheduler/ISR distributions, custom acquisition/launch summaries, original scope figures and the separate historical segmented result. The page reads `public/hardware-timing/reported-tables.json` and its source catalog. Thirteen downloaded upstream files retain their exact Git blob and SHA-256 identities. The collection includes a ZIP, complete branch inventories and a checksum manifest.
+
+These are reported measurements from pinned revisions of `pdarlin/cerebri_rdd2` and `pdarlin/betaflight`. The physical captures ran at approximately 1,600 and 6,400 updates/s with differing marker boundaries. Raw waveform and event exports were not in the inspected repositories, releases or Actions artifacts. The page does not reconstruct missing histograms, call edge separation sample-linked latency, or turn these captures into a matched-rate flight ranking.
+
+`#next` starts with CogniPilot Acro flight measurements and continues through matched bench timing, vehicle/replay validation and a fresh frozen-protocol speed sweep. Timing-path changes, delay compensation, same-rule tuning, drag compensation and integration methods are explicitly proposed experiments. Existing controller equations, flight scores and simulation artifacts are unchanged by this website update.
+
+`npm test` verifies source hashes, exact table transcriptions, missing-data handling and experiment provenance alongside the existing simulation audits. `qa/hardware-timing.cjs` checks the metric selector, local evidence downloads, route labels, final navigation item and desktop/mobile layouts. Set `PLAYWRIGHT_MODULE` and `CHROME_PATH` when using a separately installed browser runtime; `BENCHMARK_URL` selects a preview or published site.
 
 ## Dataset and provenance
 

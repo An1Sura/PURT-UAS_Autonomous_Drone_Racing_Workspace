@@ -1,0 +1,148 @@
+{
+  "importedAt": "2026-12-08",
+  "sources": [
+    {
+      "id": "cg-final",
+      "path": "sources/cg-final.md",
+      "gitBlob": "8a8cb8ec822dd7434289e86c94c99f8ab542fc0d",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/timing/final-oscilloscope-comparison.md",
+      "format": "markdown",
+      "bytes": 9594,
+      "sha256": "a46813c9064f683848b3da41b8fd792eae9a004bf65e8b1f810a45bbad5c36de",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "cg-flexio",
+      "path": "sources/cg-flexio.md",
+      "gitBlob": "2b225fceffa62204070e37b50757fb27d6e5ee8e",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/timing/betaflight-flexio-dshot.md",
+      "format": "markdown",
+      "bytes": 6446,
+      "sha256": "2f89290de271bc117f7a4d6d4d072f8eca9a3d1f2f526ac1d056f5bcae944a53",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "cg-systemview",
+      "path": "sources/cg-systemview.md",
+      "gitBlob": "416ad7424744094d6583b26ce47d6f3368cc8d95",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/systemview_benchmark.md",
+      "format": "markdown",
+      "bytes": 10263,
+      "sha256": "d7269659caf30b11336e7319cc630d648dfcc6bb26ae7de8870c9517763f6e52",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "cg-gpio-v2",
+      "path": "sources/cg-gpio-v2.md",
+      "gitBlob": "c070653cd5a9935fa436d5b0ed5e70892c2a14ae",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/dc97bd462498d3cb18b00986079eb6817bdce125/docs/gpio_timing.md",
+      "format": "markdown",
+      "bytes": 9406,
+      "sha256": "4b75cb255378cd42cf2b6f46af1c54c3ce928d0ece4f815639a62a589c46ca01",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "bf-gpio",
+      "path": "sources/bf-gpio.md",
+      "gitBlob": "5cf0261aab4d100a10023877b5c9949cc45a49fe",
+      "url": "https://github.com/pdarlin/betaflight/blob/86d7cd376e9aa171618bbd77d42201c2257d52d7/docs/development/tropic-gpio-timing.md",
+      "format": "markdown",
+      "bytes": 8528,
+      "sha256": "8a1b0a98d87b7d921512a0f301e2e74eb0967738fc62afbaa4be58eb37a9e7a5",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "cg-gpio-legacy",
+      "path": "sources/cg-gpio-legacy.md",
+      "gitBlob": "c6723d14220a650468da0523af63990bb128c38a",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/gpio_timing.md",
+      "format": "markdown",
+      "bytes": 3261,
+      "sha256": "6c8e38fa5722417cd279ff3e5f1227a2cecc692c6f2da2ea9e9e3ecfcd874b3f",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "cg-imu",
+      "path": "sources/cg-imu.md",
+      "gitBlob": "389e6da913587cab8a1235e1c8669c592177e642",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/imu_acquisition_instrumentation.md",
+      "format": "markdown",
+      "bytes": 5237,
+      "sha256": "5d6cf6373093e72fd520dd49dd37c055ab75eb7c1c3ff7b3c677e8fdadae68dd",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "period-variation",
+      "path": "sources/period-variation.png",
+      "gitBlob": "fb1c3bd05803bb980b76770f272e416aa3e70ded",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/timing/figures/final-period-variation.png",
+      "format": "image",
+      "bytes": 158872,
+      "sha256": "e8376cd2fabb59543ab1738f3fb9f0c1461dde0922b89f080ce1f0957fd9b2f6",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "marker-and-dshot",
+      "path": "sources/marker-and-dshot.png",
+      "gitBlob": "6b90c16fb848a4dd31305e098748be3583a08010",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/timing/figures/final-marker-and-dshot.png",
+      "format": "image",
+      "bytes": 171857,
+      "sha256": "69c68010d3decf570fb80bba6620fe6a704f7935f4bb35b809ac5fbc5217272d",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "systemview-earlier",
+      "path": "sources/systemview-earlier.md",
+      "gitBlob": "51e552824a0413d7d112edac8ceaecbef375c9aa",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/8c78f97c3b29e3241043a8565e22a90ab5feee25/docs/systemview_benchmark.md",
+      "format": "markdown",
+      "bytes": 9050,
+      "sha256": "611047dc47f251278567570e027be0281aef6a79d5f4512a99cf1c24f24e48ba",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "analyze_systemview_latency",
+      "path": "sources/analyze_systemview_latency.py",
+      "gitBlob": "f880a141f1fa3eaae3bb7db53627cb8e579979ef",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/tools/analyze_systemview_latency.py",
+      "format": "source-code",
+      "bytes": 7780,
+      "sha256": "ea7b74b6c3df792b202e3bc7cbe245490e77e9a39d98852761f36b2464a08605",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "gpio-latency-README",
+      "path": "sources/gpio-latency-README.md",
+      "gitBlob": "589d84b75de18cd279cd3ebc38442e2fdc42ce0b",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/5d8f389afef56e262ecda582efc723ed92728e31/README.md",
+      "format": "markdown",
+      "bytes": 10911,
+      "sha256": "634dd53fa50e1954fcbf6b3ce8e59bb644d893fdebfd81d2c86ef0004ec03ae7",
+      "gitBlobVerified": true
+    },
+    {
+      "id": "cognipilot-README",
+      "path": "sources/cognipilot-README.md",
+      "gitBlob": "5df7cac520fc53d292365d7417eee622c70089b5",
+      "url": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/README.md",
+      "format": "markdown",
+      "bytes": 11141,
+      "sha256": "3a98656f18dd2e9850517c81d4a07f1f6604fabff49126a27547f5eeae17bb82",
+      "gitBlobVerified": true
+    }
+  ],
+  "rawCaptureAvailability": {
+    "status": "not_in_repositories",
+    "files": [
+      "scope_5.bin",
+      "scope_7.bin",
+      "scope_1.bin",
+      "cognipilot1.SVDat",
+      "cognipilot_measurement1.csv",
+      "Accompanying scope settings exports (filenames not reported)",
+      "Later custom-marker RTT/SystemView capture and event export (filenames not reported)"
+    ],
+    "checked": "Six complete branch trees, both release lists and both Actions artifact lists inspected on 2026-12-08. No referenced raw capture files or available release/Actions artifacts were found."
+  }
+}

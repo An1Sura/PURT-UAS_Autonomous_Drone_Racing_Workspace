@@ -1,0 +1,638 @@
+{
+  "collectedOn": "2026-12-08",
+  "status": "source_reported_not_recomputed_from_raw",
+  "description": "Original Markdown table cells. Units and approximations are preserved as strings. Tables may describe methods or configuration; read in source context.",
+  "tables": [
+    {
+      "sourceId": "cg-final",
+      "section": "Hardware and captures",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/timing/final-oscilloscope-comparison.md#L9-L16",
+      "localSource": "reported-evidence/sources/cg-final.md",
+      "lineStart": 9,
+      "lineEnd": 16,
+      "headers": [
+        "",
+        "CogniPilot",
+        "Betaflight"
+      ],
+      "rows": [
+        [
+          "Raw scope export",
+          "`scope_5.bin`",
+          "`scope_7.bin`"
+        ],
+        [
+          "Record duration",
+          "100 ms",
+          "200 ms"
+        ],
+        [
+          "Sample rate",
+          "20 MSa/s",
+          "10 MSa/s"
+        ],
+        [
+          "Sample spacing",
+          "0.05 µs",
+          "0.10 µs"
+        ],
+        [
+          "Firmware",
+          "Bench records identify the GPIO timing build as `dc97bd462498d3cb18b00986079eb6817bdce125`",
+          "`tropic-gpio-timing` at `86d7cd376e9aa171618bbd77d42201c2257d52d7`"
+        ],
+        [
+          "Configuration",
+          "Approximately 1,600 Hz observed cadence",
+          "Continuous acquisition, disarmed without a receiver, approximately 6,400 Hz gyro ODR and `pid_process_denom = 1`"
+        ]
+      ],
+      "originalMarkdown": "| | CogniPilot | Betaflight |\n| --- | --- | --- |\n| Raw scope export | `scope_5.bin` | `scope_7.bin` |\n| Record duration | 100 ms | 200 ms |\n| Sample rate | 20 MSa/s | 10 MSa/s |\n| Sample spacing | 0.05 µs | 0.10 µs |\n| Firmware | Bench records identify the GPIO timing build as `dc97bd462498d3cb18b00986079eb6817bdce125` | `tropic-gpio-timing` at `86d7cd376e9aa171618bbd77d42201c2257d52d7` |\n| Configuration | Approximately 1,600 Hz observed cadence | Continuous acquisition, disarmed without a receiver, approximately 6,400 Hz gyro ODR and `pid_process_denom = 1` |"
+    },
+    {
+      "sourceId": "cg-final",
+      "section": "Waveform measurements",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/timing/final-oscilloscope-comparison.md#L31-L34",
+      "localSource": "reported-evidence/sources/cg-final.md",
+      "lineStart": 31,
+      "lineEnd": 34,
+      "headers": [
+        "File",
+        "SHA-256"
+      ],
+      "rows": [
+        [
+          "`scope_5.bin`",
+          "`7a6920b06818466fa9ed09668e477967bc3f59601b5a0e5c7e6b42edad8690a0`"
+        ],
+        [
+          "`scope_7.bin`",
+          "`b1ab5168ec1064ee06980f2c5d98e6803dbf8f761ec34e4575bd607f52bebece`"
+        ]
+      ],
+      "originalMarkdown": "| File | SHA-256 |\n| --- | --- |\n| `scope_5.bin` | `7a6920b06818466fa9ed09668e477967bc3f59601b5a0e5c7e6b42edad8690a0` |\n| `scope_7.bin` | `b1ab5168ec1064ee06980f2c5d98e6803dbf8f761ec34e4575bd607f52bebece` |"
+    },
+    {
+      "sourceId": "cg-final",
+      "section": "Results",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/timing/final-oscilloscope-comparison.md#L38-L52",
+      "localSource": "reported-evidence/sources/cg-final.md",
+      "lineStart": 38,
+      "lineEnd": 52,
+      "headers": [
+        "Measurement",
+        "CogniPilot",
+        "Betaflight"
+      ],
+      "rows": [
+        [
+          "Acquisition-marker frequency",
+          "~1,599 Hz",
+          "~6,395 Hz"
+        ],
+        [
+          "Mean acquisition-marker period",
+          "625.47 µs",
+          "156.37 µs"
+        ],
+        [
+          "Acquisition-marker period standard deviation",
+          "1.814 µs",
+          "0.053 µs"
+        ],
+        [
+          "Mean acquisition-marker HIGH duration",
+          "100.98 µs",
+          "4.236 µs"
+        ],
+        [
+          "DShot bursts with 16 complete pulses",
+          "160",
+          "1,279"
+        ],
+        [
+          "DShot packet intervals",
+          "159",
+          "1,278"
+        ],
+        [
+          "Mean DShot packet period",
+          "625.43 µs",
+          "156.37 µs"
+        ],
+        [
+          "DShot packet update frequency",
+          "~1,599 Hz",
+          "~6,395 Hz"
+        ],
+        [
+          "DShot packet-period standard deviation",
+          "36.11 µs",
+          "0.60 µs"
+        ],
+        [
+          "DShot packet-period range",
+          "530.20–755.05 µs",
+          "154.3–158.9 µs"
+        ],
+        [
+          "Mean acquisition-marker rising edge to DShot start",
+          "206.33 µs",
+          "19.66 µs"
+        ],
+        [
+          "Marker-to-packet delay standard deviation",
+          "40.01 µs",
+          "0.44 µs"
+        ],
+        [
+          "DShot packet-period standard deviation / mean period",
+          "~5.77%",
+          "~0.38%"
+        ]
+      ],
+      "originalMarkdown": "| Measurement | CogniPilot | Betaflight |\n| --- | ---: | ---: |\n| Acquisition-marker frequency | ~1,599 Hz | ~6,395 Hz |\n| Mean acquisition-marker period | 625.47 µs | 156.37 µs |\n| Acquisition-marker period standard deviation | 1.814 µs | 0.053 µs |\n| Mean acquisition-marker HIGH duration | 100.98 µs | 4.236 µs |\n| DShot bursts with 16 complete pulses | 160 | 1,279 |\n| DShot packet intervals | 159 | 1,278 |\n| Mean DShot packet period | 625.43 µs | 156.37 µs |\n| DShot packet update frequency | ~1,599 Hz | ~6,395 Hz |\n| DShot packet-period standard deviation | 36.11 µs | 0.60 µs |\n| DShot packet-period range | 530.20–755.05 µs | 154.3–158.9 µs |\n| Mean acquisition-marker rising edge to DShot start | 206.33 µs | 19.66 µs |\n| Marker-to-packet delay standard deviation | 40.01 µs | 0.44 µs |\n| DShot packet-period standard deviation / mean period | ~5.77% | ~0.38% |"
+    },
+    {
+      "sourceId": "cg-systemview",
+      "section": "Baseline capture",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/systemview_benchmark.md#L9-L12",
+      "localSource": "reported-evidence/sources/cg-systemview.md",
+      "lineStart": 9,
+      "lineEnd": 12,
+      "headers": [
+        "File",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "`~/Desktop/cognipilot1.SVDat`",
+          "Native recording for replay and timeline inspection"
+        ],
+        [
+          "`~/Desktop/cognipilot_measurement1.csv`",
+          "Full event export for analysis"
+        ]
+      ],
+      "originalMarkdown": "| File | Purpose |\n| --- | --- |\n| `~/Desktop/cognipilot1.SVDat` | Native recording for replay and timeline inspection |\n| `~/Desktop/cognipilot_measurement1.csv` | Full event export for analysis |"
+    },
+    {
+      "sourceId": "cg-systemview",
+      "section": "Baseline capture",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/systemview_benchmark.md#L18-L23",
+      "localSource": "reported-evidence/sources/cg-systemview.md",
+      "lineStart": 18,
+      "lineEnd": 23,
+      "headers": [
+        "Measurement",
+        "Pairs",
+        "Min",
+        "Mean",
+        "Median",
+        "SD",
+        "P95",
+        "P99",
+        "Max"
+      ],
+      "rows": [
+        [
+          "`main` ready to run",
+          "23,405",
+          "10.078",
+          "30.283",
+          "27.292",
+          "11.911",
+          "55.619",
+          "73.194",
+          "496.147"
+        ],
+        [
+          "ISR 101 entry to exit",
+          "23,412",
+          "17.463",
+          "43.679",
+          "41.689",
+          "9.826",
+          "61.517",
+          "71.027",
+          "101.490"
+        ],
+        [
+          "ISR 50 entry to exit",
+          "46,824",
+          "8.745",
+          "29.065",
+          "28.314",
+          "11.072",
+          "47.832",
+          "69.418",
+          "118.738"
+        ],
+        [
+          "ISR 106 entry to exit",
+          "56,993",
+          "0.747",
+          "9.850",
+          "6.208",
+          "7.634",
+          "25.250",
+          "26.757",
+          "31.785"
+        ]
+      ],
+      "originalMarkdown": "| Measurement | Pairs | Min | Mean | Median | SD | P95 | P99 | Max |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| `main` ready to run | 23,405 | 10.078 | 30.283 | 27.292 | 11.911 | 55.619 | 73.194 | 496.147 |\n| ISR 101 entry to exit | 23,412 | 17.463 | 43.679 | 41.689 | 9.826 | 61.517 | 71.027 | 101.490 |\n| ISR 50 entry to exit | 46,824 | 8.745 | 29.065 | 28.314 | 11.072 | 47.832 | 69.418 | 118.738 |\n| ISR 106 entry to exit | 56,993 | 0.747 | 9.850 | 6.208 | 7.634 | 25.250 | 26.757 | 31.785 |"
+    },
+    {
+      "sourceId": "cg-systemview",
+      "section": "Firmware path and measurement boundaries",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/systemview_benchmark.md#L31-L36",
+      "localSource": "reported-evidence/sources/cg-systemview.md",
+      "lineStart": 31,
+      "lineEnd": 36,
+      "headers": [
+        "Interval",
+        "Start",
+        "End",
+        "Interpretation"
+      ],
+      "rows": [
+        [
+          "IMU acquisition",
+          "`IMU_ACQUISITION_START` on an accepted IMU GPIO callback",
+          "`IMU_ACQUISITION_END` at successful driver completion, immediately before the RTIO success notification",
+          "Includes the asynchronous transfer and driver completion. Application-side decoding happens afterward."
+        ],
+        [
+          "Control processing",
+          "`CONTROL_PROCESSING_START` immediately after `rdd2_control_input_wait()` returns",
+          "`CONTROL_PROCESSING_END` immediately after `rdd2_mix_quad_x()`",
+          "Start aligns with J7 rising. To compare with the full J7 high pulse, also mark the end of `finalize_cycle()`. Skip or separately label bypass paths that never run the mixer."
+        ],
+        [
+          "DShot software launch",
+          "`DSHOT_SUBMISSION_START` at the handoff of computed values to motor output",
+          "`DSHOT_HW_START` at the first active-channel `SHIFTBUF` write for that frame",
+          "Includes software preparation through hardware launch. Use the first wire edge after the inter-frame gap for a scope comparison and the physical frame endpoint for transmission duration."
+        ],
+        [
+          "IMU to motor launch",
+          "Accepted IMU callback",
+          "Corresponding frame's `DSHOT_HW_START`",
+          "Report only when a sample or FIFO batch can be traced through decode, control-cycle selection, and output."
+        ]
+      ],
+      "originalMarkdown": "| Interval | Start | End | Interpretation |\n| --- | --- | --- | --- |\n| IMU acquisition | `IMU_ACQUISITION_START` on an accepted IMU GPIO callback | `IMU_ACQUISITION_END` at successful driver completion, immediately before the RTIO success notification | Includes the asynchronous transfer and driver completion. Application-side decoding happens afterward. |\n| Control processing | `CONTROL_PROCESSING_START` immediately after `rdd2_control_input_wait()` returns | `CONTROL_PROCESSING_END` immediately after `rdd2_mix_quad_x()` | Start aligns with J7 rising. To compare with the full J7 high pulse, also mark the end of `finalize_cycle()`. Skip or separately label bypass paths that never run the mixer. |\n| DShot software launch | `DSHOT_SUBMISSION_START` at the handoff of computed values to motor output | `DSHOT_HW_START` at the first active-channel `SHIFTBUF` write for that frame | Includes software preparation through hardware launch. Use the first wire edge after the inter-frame gap for a scope comparison and the physical frame endpoint for transmission duration. |\n| IMU to motor launch | Accepted IMU callback | Corresponding frame's `DSHOT_HW_START` | Report only when a sample or FIFO batch can be traced through decode, control-cycle selection, and output. |"
+    },
+    {
+      "sourceId": "cg-gpio-v2",
+      "section": "Pin ownership and physical DRDY access",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/dc97bd462498d3cb18b00986079eb6817bdce125/docs/gpio_timing.md#L45-L49",
+      "localSource": "reported-evidence/sources/cg-gpio-v2.md",
+      "lineStart": 45,
+      "lineEnd": 49,
+      "headers": [
+        "Scope connection",
+        "Board connection",
+        "GPIO"
+      ],
+      "rows": [
+        [
+          "CH1 tip: processing",
+          "J7 AUX pin 5, AUX_RTS",
+          "GPIO_AD_B0_14 / GPIO1_IO14"
+        ],
+        [
+          "CH2 tip: acquisition",
+          "J7 AUX pin 4, AUX_CTS",
+          "GPIO_AD_B0_15 / GPIO1_IO15"
+        ],
+        [
+          "Both probe grounds",
+          "J7 pin 6",
+          "GND"
+        ]
+      ],
+      "originalMarkdown": "| Scope connection | Board connection | GPIO |\n| --- | --- | --- |\n| CH1 tip: processing | J7 AUX pin 5, AUX_RTS | GPIO_AD_B0_14 / GPIO1_IO14 |\n| CH2 tip: acquisition | J7 AUX pin 4, AUX_CTS | GPIO_AD_B0_15 / GPIO1_IO15 |\n| Both probe grounds | J7 pin 6 | GND |"
+    },
+    {
+      "sourceId": "cg-gpio-v2",
+      "section": "CH1: processing",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/dc97bd462498d3cb18b00986079eb6817bdce125/docs/gpio_timing.md#L74-L80",
+      "localSource": "reported-evidence/sources/cg-gpio-v2.md",
+      "lineStart": 74,
+      "lineEnd": 80,
+      "headers": [
+        "Path",
+        "LOW location",
+        "Work included"
+      ],
+      "rows": [
+        [
+          "Normal ACRO / AUTO_LEVEL",
+          "Immediately after `rdd2_mix_quad_x()`",
+          "Status/arming checks, estimator when due, resets, setpoints/throttle, rate controller, mixer"
+        ],
+        [
+          "Disarmed, valid inputs",
+          "Same as normal",
+          "Existing calculations; output still enforces disarmed behavior"
+        ],
+        [
+          "Normalized motor test",
+          "After test getter succeeds",
+          "Common checks/estimator/reset and test selection/copy; no rate PID or mixer"
+        ],
+        [
+          "Raw motor test",
+          "After raw-test getter succeeds",
+          "Common work and both test checks; no rate PID or mixer"
+        ],
+        [
+          "Invalid IMU / stale RC",
+          "At the invalid-input branch",
+          "Common work and test checks; no rate PID or mixer"
+        ]
+      ],
+      "originalMarkdown": "| Path | LOW location | Work included |\n| --- | --- | --- |\n| Normal ACRO / AUTO_LEVEL | Immediately after `rdd2_mix_quad_x()` | Status/arming checks, estimator when due, resets, setpoints/throttle, rate controller, mixer |\n| Disarmed, valid inputs | Same as normal | Existing calculations; output still enforces disarmed behavior |\n| Normalized motor test | After test getter succeeds | Common checks/estimator/reset and test selection/copy; no rate PID or mixer |\n| Raw motor test | After raw-test getter succeeds | Common work and both test checks; no rate PID or mixer |\n| Invalid IMU / stale RC | At the invalid-input branch | Common work and test checks; no rate PID or mixer |"
+    },
+    {
+      "sourceId": "bf-gpio",
+      "section": "Pins and initialization",
+      "sourceUrl": "https://github.com/pdarlin/betaflight/blob/86d7cd376e9aa171618bbd77d42201c2257d52d7/docs/development/tropic-gpio-timing.md#L9-L12",
+      "localSource": "reported-evidence/sources/bf-gpio.md",
+      "lineStart": 9,
+      "lineEnd": 12,
+      "headers": [
+        "Channel",
+        "Rev F connector",
+        "MCU pad",
+        "GPIO"
+      ],
+      "rows": [
+        [
+          "CH1, control processing",
+          "J7 pin 5, AUX_RTS",
+          "GPIO_AD_B0_14",
+          "GPIO1_IO14"
+        ],
+        [
+          "CH2, gyro acquisition",
+          "J7 pin 4, AUX_CTS",
+          "GPIO_AD_B0_15",
+          "GPIO1_IO15"
+        ]
+      ],
+      "originalMarkdown": "| Channel | Rev F connector | MCU pad | GPIO |\n| --- | --- | --- | --- |\n| CH1, control processing | J7 pin 5, AUX_RTS | GPIO_AD_B0_14 | GPIO1_IO14 |\n| CH2, gyro acquisition | J7 pin 4, AUX_CTS | GPIO_AD_B0_15 | GPIO1_IO15 |"
+    },
+    {
+      "sourceId": "cg-gpio-legacy",
+      "section": "Wiring",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/gpio_timing.md#L25-L29",
+      "localSource": "reported-evidence/sources/cg-gpio-legacy.md",
+      "lineStart": 25,
+      "lineEnd": 29,
+      "headers": [
+        "Scope connection",
+        "Board connection"
+      ],
+      "rows": [
+        [
+          "CH1 tip: loop marker",
+          "J7 AUX pin 5 (GPIO_AD_B0_14 / GPIO1_IO14, AUX_RTS)"
+        ],
+        [
+          "CH2 tip: motor 1 DShot",
+          "J13 PWM_A pin 5 (EMC06 / FlexIO1 pin 6)"
+        ],
+        [
+          "Probe ground",
+          "J7 pin 6 (GND); J13 pin 2 is also GND"
+        ]
+      ],
+      "originalMarkdown": "| Scope connection | Board connection |\n| --- | --- |\n| CH1 tip: loop marker | J7 AUX pin 5 (GPIO_AD_B0_14 / GPIO1_IO14, AUX_RTS) |\n| CH2 tip: motor 1 DShot | J13 PWM_A pin 5 (EMC06 / FlexIO1 pin 6) |\n| Probe ground | J7 pin 6 (GND); J13 pin 2 is also GND |"
+    },
+    {
+      "sourceId": "cg-imu",
+      "section": "Bench verification",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/docs/imu_acquisition_instrumentation.md#L93-L97",
+      "localSource": "reported-evidence/sources/cg-imu.md",
+      "lineStart": 93,
+      "lineEnd": 97,
+      "headers": [
+        "Measurement",
+        "Valid pairs",
+        "Median",
+        "P95"
+      ],
+      "rows": [
+        [
+          "IMU acquisition",
+          "535",
+          "84.973 µs",
+          "117.100 µs"
+        ],
+        [
+          "DShot software launch",
+          "537",
+          "17.978 µs",
+          "39.331 µs"
+        ],
+        [
+          "Control processing",
+          "0",
+          "—",
+          "—"
+        ]
+      ],
+      "originalMarkdown": "| Measurement | Valid pairs | Median | P95 |\n| --- | ---: | ---: | ---: |\n| IMU acquisition | 535 | 84.973 µs | 117.100 µs |\n| DShot software launch | 537 | 17.978 µs | 39.331 µs |\n| Control processing | 0 | — | — |"
+    },
+    {
+      "sourceId": "systemview-earlier",
+      "section": "Baseline capture",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/8c78f97c3b29e3241043a8565e22a90ab5feee25/docs/systemview_benchmark.md#L9-L12",
+      "localSource": "reported-evidence/sources/systemview-earlier.md",
+      "lineStart": 9,
+      "lineEnd": 12,
+      "headers": [
+        "File",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "`~/Desktop/cognipilot1.SVDat`",
+          "Native recording for replay and timeline inspection"
+        ],
+        [
+          "`~/Desktop/cognipilot_measurement1.csv`",
+          "Full event export for analysis"
+        ]
+      ],
+      "originalMarkdown": "| File | Purpose |\n| --- | --- |\n| `~/Desktop/cognipilot1.SVDat` | Native recording for replay and timeline inspection |\n| `~/Desktop/cognipilot_measurement1.csv` | Full event export for analysis |"
+    },
+    {
+      "sourceId": "systemview-earlier",
+      "section": "Baseline capture",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/8c78f97c3b29e3241043a8565e22a90ab5feee25/docs/systemview_benchmark.md#L18-L23",
+      "localSource": "reported-evidence/sources/systemview-earlier.md",
+      "lineStart": 18,
+      "lineEnd": 23,
+      "headers": [
+        "Measurement",
+        "Pairs",
+        "Min",
+        "Mean",
+        "Median",
+        "SD",
+        "P95",
+        "P99",
+        "Max"
+      ],
+      "rows": [
+        [
+          "`main` ready to run",
+          "23,405",
+          "10.078",
+          "30.283",
+          "27.292",
+          "11.911",
+          "55.619",
+          "73.194",
+          "496.147"
+        ],
+        [
+          "ISR 101 entry to exit",
+          "23,412",
+          "17.463",
+          "43.679",
+          "41.689",
+          "9.826",
+          "61.517",
+          "71.027",
+          "101.490"
+        ],
+        [
+          "ISR 50 entry to exit",
+          "46,824",
+          "8.745",
+          "29.065",
+          "28.314",
+          "11.072",
+          "47.832",
+          "69.418",
+          "118.738"
+        ],
+        [
+          "ISR 106 entry to exit",
+          "56,993",
+          "0.747",
+          "9.850",
+          "6.208",
+          "7.634",
+          "25.250",
+          "26.757",
+          "31.785"
+        ]
+      ],
+      "originalMarkdown": "| Measurement | Pairs | Min | Mean | Median | SD | P95 | P99 | Max |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| `main` ready to run | 23,405 | 10.078 | 30.283 | 27.292 | 11.911 | 55.619 | 73.194 | 496.147 |\n| ISR 101 entry to exit | 23,412 | 17.463 | 43.679 | 41.689 | 9.826 | 61.517 | 71.027 | 101.490 |\n| ISR 50 entry to exit | 46,824 | 8.745 | 29.065 | 28.314 | 11.072 | 47.832 | 69.418 | 118.738 |\n| ISR 106 entry to exit | 56,993 | 0.747 | 9.850 | 6.208 | 7.634 | 25.250 | 26.757 | 31.785 |"
+    },
+    {
+      "sourceId": "systemview-earlier",
+      "section": "Firmware path and measurement boundaries",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/8c78f97c3b29e3241043a8565e22a90ab5feee25/docs/systemview_benchmark.md#L31-L36",
+      "localSource": "reported-evidence/sources/systemview-earlier.md",
+      "lineStart": 31,
+      "lineEnd": 36,
+      "headers": [
+        "Interval",
+        "Start",
+        "End",
+        "Interpretation"
+      ],
+      "rows": [
+        [
+          "IMU acquisition",
+          "`IMU_ACQUISITION_START` on an accepted IMU GPIO callback",
+          "`IMU_ACQUISITION_END` at successful driver completion, immediately before the RTIO success notification",
+          "Includes the asynchronous transfer and driver completion. Application-side decoding happens afterward."
+        ],
+        [
+          "Control processing",
+          "`CONTROL_PROCESSING_START` immediately after `rdd2_control_input_wait()` returns",
+          "`CONTROL_PROCESSING_END` immediately after `rdd2_mix_quad_x()`",
+          "Start aligns with J7 rising. To compare with the full J7 high pulse, also mark the end of `finalize_cycle()`. Skip or separately label bypass paths that never run the mixer."
+        ],
+        [
+          "DShot software launch",
+          "`DSHOT_SUBMISSION_START` at the handoff of computed values to motor output",
+          "`DSHOT_HW_START` at the first active-channel `SHIFTBUF` write for that frame",
+          "Includes software preparation through hardware launch. Use the first wire edge after the inter-frame gap for a scope comparison and the physical frame endpoint for transmission duration."
+        ],
+        [
+          "IMU to motor launch",
+          "Accepted IMU callback",
+          "Corresponding frame's `DSHOT_HW_START`",
+          "Report only when a sample or FIFO batch can be traced through decode, control-cycle selection, and output."
+        ]
+      ],
+      "originalMarkdown": "| Interval | Start | End | Interpretation |\n| --- | --- | --- | --- |\n| IMU acquisition | `IMU_ACQUISITION_START` on an accepted IMU GPIO callback | `IMU_ACQUISITION_END` at successful driver completion, immediately before the RTIO success notification | Includes the asynchronous transfer and driver completion. Application-side decoding happens afterward. |\n| Control processing | `CONTROL_PROCESSING_START` immediately after `rdd2_control_input_wait()` returns | `CONTROL_PROCESSING_END` immediately after `rdd2_mix_quad_x()` | Start aligns with J7 rising. To compare with the full J7 high pulse, also mark the end of `finalize_cycle()`. Skip or separately label bypass paths that never run the mixer. |\n| DShot software launch | `DSHOT_SUBMISSION_START` at the handoff of computed values to motor output | `DSHOT_HW_START` at the first active-channel `SHIFTBUF` write for that frame | Includes software preparation through hardware launch. Use the first wire edge after the inter-frame gap for a scope comparison and the physical frame endpoint for transmission duration. |\n| IMU to motor launch | Accepted IMU callback | Corresponding frame's `DSHOT_HW_START` | Report only when a sample or FIFO batch can be traced through decode, control-cycle selection, and output. |"
+    },
+    {
+      "sourceId": "gpio-latency-README",
+      "section": "Choosing the GNSS source",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/5d8f389afef56e262ecda582efc723ed92728e31/README.md#L34-L37",
+      "localSource": "reported-evidence/sources/gpio-latency-README.md",
+      "lineStart": 34,
+      "lineEnd": 37,
+      "headers": [
+        "Source",
+        "Publisher",
+        "Radio direction",
+        "How"
+      ],
+      "rows": [
+        [
+          "Onboard M10 read as UBX",
+          "`subsys/gnss_source`",
+          "outbound telemetry",
+          "default"
+        ],
+        [
+          "Injected over the telemetry radio",
+          "the serial transport",
+          "inbound",
+          "`-S mocap-gnss`"
+        ]
+      ],
+      "originalMarkdown": "| Source | Publisher | Radio direction | How |\n|---|---|---|---|\n| Onboard M10 read as UBX | `subsys/gnss_source` | outbound telemetry | default |\n| Injected over the telemetry radio | the serial transport | inbound | `-S mocap-gnss` |"
+    },
+    {
+      "sourceId": "cognipilot-README",
+      "section": "Choosing the GNSS source",
+      "sourceUrl": "https://github.com/pdarlin/cerebri_rdd2/blob/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5/README.md#L34-L37",
+      "localSource": "reported-evidence/sources/cognipilot-README.md",
+      "lineStart": 34,
+      "lineEnd": 37,
+      "headers": [
+        "Source",
+        "Publisher",
+        "Radio direction",
+        "How"
+      ],
+      "rows": [
+        [
+          "Onboard M10 read as UBX",
+          "`subsys/gnss_source`",
+          "outbound telemetry",
+          "default"
+        ],
+        [
+          "Injected over the telemetry radio",
+          "the serial transport",
+          "inbound",
+          "`-S mocap-gnss`"
+        ]
+      ],
+      "originalMarkdown": "| Source | Publisher | Radio direction | How |\n|---|---|---|---|\n| Onboard M10 read as UBX | `subsys/gnss_source` | outbound telemetry | default |\n| Injected over the telemetry radio | the serial transport | inbound | `-S mocap-gnss` |"
+    }
+  ]
+}

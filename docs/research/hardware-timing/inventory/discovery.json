@@ -1,0 +1,67 @@
+{
+  "collectedOn": "2026-12-08",
+  "branches": [
+    {
+      "repository": "pdarlin/cerebri_rdd2",
+      "branch": "main",
+      "commit": "4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5",
+      "treeTruncated": false,
+      "blobCount": 149,
+      "rawCaptureMatches": []
+    },
+    {
+      "repository": "pdarlin/cerebri_rdd2",
+      "branch": "docs/final-oscilloscope-comparison",
+      "commit": "8c78f97c3b29e3241043a8565e22a90ab5feee25",
+      "treeTruncated": false,
+      "blobCount": 147,
+      "rawCaptureMatches": []
+    },
+    {
+      "repository": "pdarlin/cerebri_rdd2",
+      "branch": "gpio-timing-v2",
+      "commit": "dc97bd462498d3cb18b00986079eb6817bdce125",
+      "treeTruncated": false,
+      "blobCount": 142,
+      "rawCaptureMatches": []
+    },
+    {
+      "repository": "pdarlin/cerebri_rdd2",
+      "branch": "gpio_latency",
+      "commit": "5d8f389afef56e262ecda582efc723ed92728e31",
+      "treeTruncated": false,
+      "blobCount": 131,
+      "rawCaptureMatches": []
+    },
+    {
+      "repository": "pdarlin/betaflight",
+      "branch": "master",
+      "commit": "b2fdc296ec446a97d832b1526c30c0d31ba684fc",
+      "treeTruncated": false,
+      "blobCount": 4779,
+      "rawCaptureMatches": []
+    },
+    {
+      "repository": "pdarlin/betaflight",
+      "branch": "tropic-gpio-timing",
+      "commit": "86d7cd376e9aa171618bbd77d42201c2257d52d7",
+      "treeTruncated": false,
+      "blobCount": 4741,
+      "rawCaptureMatches": []
+    }
+  ],
+  "releases": {
+    "pdarlin/cerebri_rdd2": [],
+    "pdarlin/betaflight": []
+  },
+  "actionsArtifacts": {
+    "pdarlin/cerebri_rdd2": {
+      "total_count": 0,
+      "artifacts": []
+    },
+    "pdarlin/betaflight": {
+      "total_count": 0,
+      "artifacts": []
+    }
+  }
+}

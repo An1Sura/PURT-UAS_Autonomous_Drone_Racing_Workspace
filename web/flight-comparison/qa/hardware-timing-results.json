@@ -1,0 +1,9 @@
+{
+  "url": "http://127.0.0.1:8773/research/flight-control-benchmark/",
+  "metricSelectorPassed": true,
+  "sourceDownloadsChecked": 17,
+  "hardwareAndSimulationLabelsSeparated": true,
+  "nextStepsLast": true,
+  "desktopAndMobilePassed": true,
+  "errors": []
+}
