@@ -1,0 +1,221 @@
+{
+  "inspection_date": "2026-12-17",
+  "method": "0.165 V on the unmodified exported scale; first-sample threshold crossings; no interpolation; blank cells split valid spans; clipped pulses excluded",
+  "limitations": "Short snapshots only; no long-run period-jitter inference, physical channel identity, probe scaling or flashed-image proof",
+  "inputs": [
+    {
+      "path": "cognipilot_gpio_sta2.csv",
+      "sha256": "a07d4acddae793747f52c39689015c93845f494a921243cb327d5cb8948f6312",
+      "bytes": 3112765
+    },
+    {
+      "path": "betaflight_raw.csv",
+      "sha256": "01a2a13be6d008a515dd37b590adf19a0f7d24bfecebef858a776cc0345acd34",
+      "bytes": 1630519
+    }
+  ],
+  "records": [
+    {
+      "filename": "cognipilot_gpio_sta2.csv",
+      "rows": 62500,
+      "time_min_s": -0.00129,
+      "time_max_s": -0.000290016,
+      "time_grid_step_median_s": 1.6000000000035083e-08,
+      "time_grid_min_step_s": 1.5999999999818243e-08,
+      "time_grid_max_step_s": 1.6000000000035083e-08,
+      "channels": [
+        {
+          "channel": 1,
+          "valid_rows": 62461,
+          "blank_rows": 39,
+          "non_finite_rows": 0,
+          "valid_spans": [
+            {
+              "first_index": 0,
+              "last_index": 62460,
+              "first_time_s": -0.00129,
+              "last_time_s": -0.00029064
+            }
+          ],
+          "min_voltage_v": -0.09497490898,
+          "max_voltage_v": 0.38743714616,
+          "threshold_v": 0.165,
+          "rising_crossings": 2,
+          "falling_crossings": 2,
+          "positive_widths": {
+            "count": 2,
+            "mean_us": 9.359999999999925,
+            "min_us": 8.591999999999974,
+            "max_us": 10.127999999999874,
+            "sample_sd_us": 1.0861160159024654
+          },
+          "adjacent_rise_periods": {
+            "count": 1,
+            "mean_us": 644.672,
+            "min_us": 644.672,
+            "max_us": 644.672,
+            "sample_sd_us": null
+          },
+          "span_boundaries": [
+            {
+              "span": 0,
+              "starts_high": false,
+              "ends_high": false
+            }
+          ],
+          "rising_times_s": [
+            -0.001096992,
+            -0.00045232
+          ],
+          "falling_times_s": [
+            -0.001086864,
+            -0.000443728
+          ]
+        },
+        {
+          "channel": 2,
+          "valid_rows": 62461,
+          "blank_rows": 39,
+          "non_finite_rows": 0,
+          "valid_spans": [
+            {
+              "first_index": 0,
+              "last_index": 62460,
+              "first_time_s": -0.00129,
+              "last_time_s": -0.00029064
+            }
+          ],
+          "min_voltage_v": -0.17487438768,
+          "max_voltage_v": 0.34522610895,
+          "threshold_v": 0.165,
+          "rising_crossings": 2,
+          "falling_crossings": 2,
+          "positive_widths": {
+            "count": 2,
+            "mean_us": 92.16000000000004,
+            "min_us": 81.60000000000004,
+            "max_us": 102.72000000000004,
+            "sample_sd_us": 14.934095218659895
+          },
+          "adjacent_rise_periods": {
+            "count": 1,
+            "mean_us": 627.28,
+            "min_us": 627.28,
+            "max_us": 627.28,
+            "sample_sd_us": null
+          },
+          "span_boundaries": [
+            {
+              "span": 0,
+              "starts_high": false,
+              "ends_high": false
+            }
+          ],
+          "rising_times_s": [
+            -0.001237152,
+            -0.000609872
+          ],
+          "falling_times_s": [
+            -0.001155552,
+            -0.000507152
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "betaflight_raw.csv",
+      "rows": 31250,
+      "time_min_s": -0.0005062,
+      "time_max_s": -0.0004562016,
+      "time_grid_step_median_s": 1.6000000000035083e-09,
+      "time_grid_min_step_s": 1.5999999998950881e-09,
+      "time_grid_max_step_s": 1.6000000000035083e-09,
+      "channels": [
+        {
+          "channel": 1,
+          "valid_rows": 31232,
+          "blank_rows": 18,
+          "non_finite_rows": 0,
+          "valid_spans": [
+            {
+              "first_index": 18,
+              "last_index": 31249,
+              "first_time_s": -0.0005061712,
+              "last_time_s": -0.0004562016
+            }
+          ],
+          "min_voltage_v": -0.103643212641,
+          "max_voltage_v": 0.361809041351,
+          "threshold_v": 0.165,
+          "rising_crossings": 1,
+          "falling_crossings": 1,
+          "positive_widths": {
+            "count": 1,
+            "mean_us": 5.435199999999992,
+            "min_us": 5.435199999999992,
+            "max_us": 5.435199999999992,
+            "sample_sd_us": null
+          },
+          "adjacent_rise_periods": {
+            "count": 0
+          },
+          "span_boundaries": [
+            {
+              "span": 0,
+              "starts_high": false,
+              "ends_high": false
+            }
+          ],
+          "rising_times_s": [
+            -0.0004761872
+          ],
+          "falling_times_s": [
+            -0.000470752
+          ]
+        },
+        {
+          "channel": 2,
+          "valid_rows": 31232,
+          "blank_rows": 18,
+          "non_finite_rows": 0,
+          "valid_spans": [
+            {
+              "first_index": 18,
+              "last_index": 31249,
+              "first_time_s": -0.0005061712,
+              "last_time_s": -0.0004562016
+            }
+          ],
+          "min_voltage_v": -0.126067876816,
+          "max_voltage_v": 0.356344178319,
+          "threshold_v": 0.165,
+          "rising_crossings": 1,
+          "falling_crossings": 1,
+          "positive_widths": {
+            "count": 1,
+            "mean_us": 4.233600000000013,
+            "min_us": 4.233600000000013,
+            "max_us": 4.233600000000013,
+            "sample_sd_us": null
+          },
+          "adjacent_rise_periods": {
+            "count": 0
+          },
+          "span_boundaries": [
+            {
+              "span": 0,
+              "starts_high": false,
+              "ends_high": false
+            }
+          ],
+          "rising_times_s": [
+            -0.0004895616
+          ],
+          "falling_times_s": [
+            -0.000485328
+          ]
+        }
+      ]
+    }
+  ]
+}

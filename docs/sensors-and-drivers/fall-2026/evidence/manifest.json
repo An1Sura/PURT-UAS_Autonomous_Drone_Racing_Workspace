@@ -60,6 +60,63 @@
       "path": "rdd2-baseline-results/run-5.json",
       "sha256": "6e36799a2ccc1c2155beb42861ee163d79ddc3a7638f9feb6604929b6728052e",
       "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "ADR_Fall_2026_Final_presenation.pptx",
+      "source_filename": "ADR_Fall_2026_Final_presenation.pptx",
+      "bytes": 4937052,
+      "sha256": "c06ad3263b10d6f626ac159931bcfda5e72d0ca5df358c06fe257b59dd0de01d",
+      "status": "original final team presentation; slide claims remain source-reported",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "PURT_UAS_Hardware_Fall_2026_7min_Skeleton.pptx",
+      "source_filename": "PURT_UAS_Hardware_Fall_2026_7min_Skeleton.pptx",
+      "bytes": 3212305,
+      "sha256": "bac471b2321dbf6a60a07246fe3091f8ea3c51c110c5a9ed489cc82516365268",
+      "status": "original hardware draft with speaker notes/placeholders",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "cognipilot_gpio_sta2.csv",
+      "source_filename": "cognipilot_gpio_sta2.csv",
+      "bytes": 3112765,
+      "sha256": "a07d4acddae793747f52c39689015c93845f494a921243cb327d5cb8948f6312",
+      "status": "original short voltage waveform CSV; missing cells retained",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "cognipilot_gpio_sta1.csv",
+      "source_filename": "cognipilot_gpio_sta1.csv",
+      "bytes": 529,
+      "sha256": "bb90692c6dc53afe5d72a161218ac4f41d2af3449828f1145cbac5be78d9a906",
+      "status": "original accumulated statistics export; not individual observations",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "cognipilot_gpio_stat.csv",
+      "source_filename": "cognipilot_gpio_stat.csv",
+      "bytes": 529,
+      "sha256": "43d7af188e513185bdfc344819094e023ca9a440e09a869aa00e06c1ba004edf",
+      "status": "original accumulated statistics export; not individual observations",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "betaflight_raw.csv",
+      "source_filename": "betaflight_raw.csv",
+      "bytes": 1630519,
+      "sha256": "01a2a13be6d008a515dd37b590adf19a0f7d24bfecebef858a776cc0345acd34",
+      "status": "original short voltage waveform CSV; missing cells retained",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "final-slide17-systemview-periods.png",
+      "source_filename": "ADR_Fall_2026_Final_presenation.pptx",
+      "source_member": "ppt/media/image18.png",
+      "source_slide": 17,
+      "bytes": 142085,
+      "sha256": "b7cdb513d3013c3b30fb67d8a9f565f328fa8910b76a9aee73066cf78614793a",
+      "status": "original embedded team figure extracted without alteration; no raw events recovered"
     }
   ],
   "transcriptions": [
@@ -67,7 +124,6 @@
   ],
   "scope_header": "Keysight MSO-X 3014T, November 16 2026",
   "missing": [
-    "final presentation source",
     "scope_1.bin",
     "scope_5.bin",
     "scope_7.bin",
@@ -77,5 +133,8 @@
     "custom RTT event export",
     "full-NOR recovery backups"
   ],
-  "note": "Counts and Std Dev are transcribed scope labels. No raw samples are reconstructed. Existing continuous plots and SystemView reports remain in docs/research/hardware-timing."
+  "note": "Original screenshots/poster/summaries and the subsequently supplied final/draft decks and November CSVs are preserved. The two short voltage exports are not the missing continuous DShot BIN captures or SystemView event streams. Derived threshold checks do not reconstruct or validate the 10,000-observation dataset. Existing continuous plots and SystemView reports remain in docs/research/hardware-timing.",
+  "derived_records": [
+    "attachment-waveform-inspection.json"
+  ]
 }

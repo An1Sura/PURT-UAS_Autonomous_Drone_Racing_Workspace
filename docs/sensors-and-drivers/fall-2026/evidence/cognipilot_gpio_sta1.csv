@@ -1,0 +1,11 @@
+Date and Time , Mon Nov 16 15:17:24 2026
+
+Measurement Results
+        , Pos Width(1) , Pos Width(2) , Period(1) , Frequency(1)
+Current , 10.13us      , 102.70us     , 644.67us  , 1.5512kHz   
+Mean    , 20.62us      , 103.46us     , 627.19us  , 1.5994kHz   
+Min     , 3.90us       , 63.36us      , 112.80us  , 923.87Hz    
+Max     , 373.38us     , 219.90us     , 1.0824ms  , 8.8650kHz   
+Std Dev , 21.74us      , 18.87us      , 33.79us   , 109.97Hz    
+Count   , 10.00k       , 10.00k       , 10.00k    , 10.00k      
+
