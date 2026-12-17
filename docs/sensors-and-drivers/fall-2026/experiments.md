@@ -14,7 +14,7 @@ November 16 screenshots:
 | Scope statistic | CogniPilot | Betaflight |
 | --- | ---: | ---: |
 | CH1 processing width mean | 20.620 | 5.4386 |
-| CH1 width sample SD (screen label: Std Dev) | 21.739 | 0.12027 |
+| CH1 width SD (screen label: Std Dev) | 21.739 | 0.12027 |
 | CH2 acquisition width mean | 103.46 | 4.2352 |
 | CH2 width SD | 18.874 | 0.010772 |
 | CH1 period mean | 627.19 | 156.33 |
