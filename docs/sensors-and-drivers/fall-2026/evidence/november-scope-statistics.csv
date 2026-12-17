@@ -1,0 +1,7 @@
+firmware,scope_measure,unit,mean,minimum,maximum,std_dev,count,source
+CogniPilot,CH1 positive width,us,20.62,3.9,373.38,21.739,10000,cognipilot_gpio_stat.png
+CogniPilot,CH2 positive width,us,103.46,63.36,219.9,18.874,10000,cognipilot_gpio_stat.png
+CogniPilot,CH1 period,us,627.19,112.8,1082.4,33.787,10000,cognipilot_gpio_stat.png
+Betaflight,CH1 positive width,us,5.4386,5.41,7.44,0.12027,10000,betaflight_stats.png
+Betaflight,CH2 positive width,us,4.2352,4.22,4.27,0.010772,10000,betaflight_stats.png
+Betaflight,CH1 period,us,156.33,153.3,159.57,0.58665,10000,betaflight_stats.png

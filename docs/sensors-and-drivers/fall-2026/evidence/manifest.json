@@ -1,0 +1,140 @@
+{
+  "audit_date": "2026-12-17",
+  "items": [
+    {
+      "path": "expo-poster-2026.pdf",
+      "source_filename": "VIP PURT-UAS ADR Fall Undergraduate Research Expo 2026.pdf",
+      "bytes": 531673,
+      "sha256": "5ac12f6e82f88b4fe12c572207bb482b5808d7679f074244eb02cfb51a61a912",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "cognipilot_gpio_stat.png",
+      "source_filename": "cognipilot_gpio_stat.png",
+      "bytes": 30802,
+      "sha256": "baf88ee0b1278f42134d0271903fc568b2a690172d589a3ad49bf901b9984423",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "cognipilot_wave.png",
+      "source_filename": "cognipilot_wave.png",
+      "bytes": 22803,
+      "sha256": "6dda28647940b33e82f9015ba4d847d4ec6ca064e1dae93339aa016b6d22f59f",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "betaflight_stats.png",
+      "source_filename": "betaflight_stats.png",
+      "bytes": 29937,
+      "sha256": "1010c94c37481ddd0649407f39ec508104e1f88499e2fec904c23e264e1d9692",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "betaflight_wave1.png",
+      "source_filename": "betaflight_wave1.png",
+      "bytes": 21453,
+      "sha256": "040d6e4cba681b2bfebdc8eca57f49c1042ccd6c956b66524029aa3b848d7e81",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "rdd2-baseline-results/run-1.json",
+      "sha256": "c21b754042e971f742ef1eeb45aa8012066f6baf24d01077bf6491a00132c9eb",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "rdd2-baseline-results/run-2.json",
+      "sha256": "dbeb65ca935350cbb2986e6f8fe1d48b6a0dcb530fb09bfa69511897b90c7c2a",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "rdd2-baseline-results/run-3.json",
+      "sha256": "4f4557da3141d8ea31204c155d89826f4b162f071ba9e62d9ea146de7608b3da",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "rdd2-baseline-results/run-4.json",
+      "sha256": "562b4d418c4ac9da5b226d6bf4e9086ac460600ec7c434dfa6756ec012176596",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "rdd2-baseline-results/run-5.json",
+      "sha256": "6e36799a2ccc1c2155beb42861ee163d79ddc3a7638f9feb6604929b6728052e",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "ADR_Fall_2026_Final_presenation.pptx",
+      "source_filename": "ADR_Fall_2026_Final_presenation.pptx",
+      "bytes": 4937052,
+      "sha256": "c06ad3263b10d6f626ac159931bcfda5e72d0ca5df358c06fe257b59dd0de01d",
+      "status": "original final team presentation; slide claims remain source-reported",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "PURT_UAS_Hardware_Fall_2026_7min_Skeleton.pptx",
+      "source_filename": "PURT_UAS_Hardware_Fall_2026_7min_Skeleton.pptx",
+      "bytes": 3212305,
+      "sha256": "bac471b2321dbf6a60a07246fe3091f8ea3c51c110c5a9ed489cc82516365268",
+      "status": "original hardware draft with speaker notes/placeholders",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "cognipilot_gpio_sta2.csv",
+      "source_filename": "cognipilot_gpio_sta2.csv",
+      "bytes": 3112765,
+      "sha256": "a07d4acddae793747f52c39689015c93845f494a921243cb327d5cb8948f6312",
+      "status": "original short voltage waveform CSV; missing cells retained",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "cognipilot_gpio_sta1.csv",
+      "source_filename": "cognipilot_gpio_sta1.csv",
+      "bytes": 529,
+      "sha256": "bb90692c6dc53afe5d72a161218ac4f41d2af3449828f1145cbac5be78d9a906",
+      "status": "original accumulated statistics export; not individual observations",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "cognipilot_gpio_stat.csv",
+      "source_filename": "cognipilot_gpio_stat.csv",
+      "bytes": 529,
+      "sha256": "43d7af188e513185bdfc344819094e023ca9a440e09a869aa00e06c1ba004edf",
+      "status": "original accumulated statistics export; not individual observations",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "betaflight_raw.csv",
+      "source_filename": "betaflight_raw.csv",
+      "bytes": 1630519,
+      "sha256": "01a2a13be6d008a515dd37b590adf19a0f7d24bfecebef858a776cc0345acd34",
+      "status": "original short voltage waveform CSV; missing cells retained",
+      "supplied_on": "2026-12-17"
+    },
+    {
+      "path": "final-slide17-systemview-periods.png",
+      "source_filename": "ADR_Fall_2026_Final_presenation.pptx",
+      "source_member": "ppt/media/image18.png",
+      "source_slide": 17,
+      "bytes": 142085,
+      "sha256": "b7cdb513d3013c3b30fb67d8a9f565f328fa8910b76a9aee73066cf78614793a",
+      "status": "original embedded team figure extracted without alteration; no raw events recovered"
+    }
+  ],
+  "transcriptions": [
+    "november-scope-statistics.csv"
+  ],
+  "scope_header": "Keysight MSO-X 3014T, November 16 2026",
+  "missing": [
+    "scope_1.bin",
+    "scope_5.bin",
+    "scope_7.bin",
+    "scope settings exports",
+    "cognipilot1.SVDat",
+    "cognipilot_measurement1.csv",
+    "custom RTT event export",
+    "full-NOR recovery backups"
+  ],
+  "note": "Original screenshots/poster/summaries and the subsequently supplied final/draft decks and November CSVs are preserved. The two short voltage exports are not the missing continuous DShot BIN captures or SystemView event streams. Derived threshold checks do not reconstruct or validate the 10,000-observation dataset. Existing continuous plots and SystemView reports remain in docs/research/hardware-timing.",
+  "derived_records": [
+    "attachment-waveform-inspection.json"
+  ]
+}

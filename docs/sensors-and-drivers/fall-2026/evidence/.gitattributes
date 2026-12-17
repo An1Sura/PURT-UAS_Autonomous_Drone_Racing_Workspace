@@ -1,0 +1,5 @@
+*.json -text
+*.csv -text
+*.pptx binary
+cognipilot_gpio_sta*.csv binary
+betaflight_raw.csv binary

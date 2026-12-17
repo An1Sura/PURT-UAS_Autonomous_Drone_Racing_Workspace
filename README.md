@@ -595,3 +595,8 @@ packages. Native editable outputs are intentionally not Cachix artifacts.
 cache downloads.
 
 </details>
+
+
+## Fall 2026 Sensors and Drivers
+
+[Branch guide, measurements, reproduction and Spring 2027 handoff](docs/sensors-and-drivers/fall-2026/README.md).
