@@ -26,6 +26,11 @@ minima, maxima and units. Frequency means and reciprocal mean periods need not
 be identical. Scope algorithms and segmentation settings are not recovered; the
 CSV does not reconstruct independent samples or quantiles.
 
+The [subsequently supplied CSVs and presentations](attached-evidence.md) include
+the original CogniPilot statistics exports and short voltage records for both
+stacks. Their available pulses support waveform checks; they do not reproduce
+the accumulated 10,000-observation statistics. Both original decks are now archived.
+
 ![CogniPilot November 16 scope statistics](evidence/cognipilot_gpio_stat.png)
 
 ![Betaflight November 16 scope statistics](evidence/betaflight_stats.png)
@@ -133,7 +138,10 @@ team-owned original plots and later qualification remain in the existing project
 documentation; this cleanup does not rescore or overwrite modeling results.
 
 Not found: `scope_1.bin`, `scope_5.bin`, `scope_7.bin`, their settings exports,
-`cognipilot1.SVDat`, `cognipilot_measurement1.csv`, the custom RTT export, final
-presentation source, and verified full-NOR recovery backups. The original
+`cognipilot1.SVDat`, `cognipilot_measurement1.csv`, the custom RTT export,
+continuous per-cycle selection records and verified full-NOR recovery backups.
+The original
 [missing-data list](../../research/hardware-timing/README.md#raw-captures-still-needed)
-still applies. Reported numeric summaries cannot substitute for raw recordings.
+still applies to those distinct continuous/trace datasets. The final presentation,
+hardware draft and two short November waveform CSVs are now available; reported
+numeric summaries still cannot substitute for missing raw recordings.

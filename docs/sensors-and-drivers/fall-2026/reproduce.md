@@ -83,5 +83,7 @@ Keep firmware images and current device configuration before a future flash.
 The separate November 12 package used Betaflight `e1d8d27` / GCC 15.2.1 and is
 not the instrumentation build. Its original ZIP, binaries and build records are
 preserved locally and indexed by hashes, avoiding build-tree uploads. Full-NOR
-recovery backups and final presentation sources referenced by historical notes
-have not been recovered. Confirm the recovery route before switching firmware.
+recovery backups referenced by historical notes have not been recovered. The
+[final presentation and short November CSVs](attached-evidence.md) were supplied
+after the initial audit; they do not establish a restoration image. Confirm the
+recovery route before switching firmware.

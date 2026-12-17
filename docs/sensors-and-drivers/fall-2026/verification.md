@@ -34,3 +34,13 @@ remains documented historical evidence, not a newly repeated comparison. The
 physical experiments cannot be fully reproduced numerically without missing raw
 captures, settings and capture-to-image records. Proposed matched hardware tests
 and end-to-end trace improvements remain incomplete.
+
+## Subsequent attachment verification
+
+The [presentation/CSV addendum](attached-evidence.md) preserves all six newly
+supplied originals, including both PPTX packages and their embedded figures/notes.
+The statistics exports were compared with the November screenshot values. Raw CSV
+row counts, blank cells, timestamp grids and first-sample threshold pulse widths
+were inspected; the records are too short to validate period jitter. No additional
+firmware or simulation build is needed for this evidence-only update. The existing
+website, modeling material and archived hardware collection remain unchanged.

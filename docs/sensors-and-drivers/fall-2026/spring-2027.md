@@ -7,7 +7,7 @@ Create a new branch per changed driver or measurement boundary.
 
 | Priority | Work still needed | Completion evidence |
 | --- | --- | --- |
-| 1 | Recover raw scope/SystemView files, settings, final presentation, flashed image/configuration records and full-NOR backups. Resolve contradictory scope/model and marker labels. | Checksummed originals; exact source/image-to-capture manifest. |
+| 1 | Recover the still-missing continuous DShot/SystemView files, settings, flashed image/configuration records and full-NOR backups. Resolve scope/model and marker labels and the presentation's matched-interval selection. Final/draft decks and short November voltage CSVs are now archived. | Checksummed originals; exact source/image-to-capture manifest and interval selection. |
 | 2 | Collect a verified normal valid-RC controller/mixer path at native rates, then Betaflight divider 4 alongside unchanged Cerebri. | Divider/tasks readback, no bypass/fault intervals, repeated scope captures and original configs. Label this matched control rate only. |
 | 3 | Reduce trace loss and carry accepted acquisition identity through completion, RTIO publication, main ready/run, decode, mixing, submission and physical frame. | Complete paired boundaries, overflow/drop counts, sample-linked latency distribution. |
 | 4 | Localize downstream DShot jitter with staged timestamps and physical probing. | Separation of acquisition, scheduling, processing and submission variation under equivalent workloads. |

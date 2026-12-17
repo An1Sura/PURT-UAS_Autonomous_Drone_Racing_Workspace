@@ -13,15 +13,19 @@ cleanup. Firmware documentation lives in the two personal forks:
 
 See [cleanup verification](verification.md) for current build results,
 preservation checks and reproducibility limits.
+The [newly supplied presentations and CSVs](attached-evidence.md) recover the
+final team deck, a hardware draft, two statistics exports and two short voltage
+records. They remain separate from the later continuous DShot datasets.
 
 ## How this fits the existing team repository
 
 The existing [hardware timing collection](../../research/hardware-timing/README.md)
 contains the continuous scope comparison, original graphs, SystemView reports,
 source catalog and checksums. It remains the primary archive for those reports.
-This directory adds missing November screenshots, the Expo poster PDF and five
-local baseline simulation summaries. It does not replace the website, modeling
-team's material, simulation configurations, workflow files or older documentation.
+This directory adds November screenshots and CSVs, the Expo poster PDF, both
+presentation decks and five local baseline simulation summaries. It does not
+replace the website, modeling team's material, simulation configurations,
+workflow files or older documentation.
 
 | Existing location | Use it for |
 | --- | --- |
