@@ -11,6 +11,9 @@ cleanup. Firmware documentation lives in the two personal forks:
 - [Betaflight branch guide](https://github.com/pdarlin/betaflight/blob/master/docs/vip/branches.md)
   and [build/configure/restore](https://github.com/pdarlin/betaflight/blob/master/docs/vip/reproduce.md).
 
+See [cleanup verification](verification.md) for current build results,
+preservation checks and reproducibility limits.
+
 ## How this fits the existing team repository
 
 The existing [hardware timing collection](../../research/hardware-timing/README.md)
