@@ -1,0 +1,167 @@
+{
+  "audit_date": "2026-12-17",
+  "repositories": [
+    {
+      "repository": "https://github.com/pdarlin/cerebri_rdd2",
+      "remote_name_in_audited_checkout": "origin",
+      "branches_before_cleanup": [
+        {
+          "branch": "origin",
+          "commit": "4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5",
+          "subject": "Merge pull request #1 from pdarlin/docs/final-oscilloscope-comparison",
+          "url": "https://github.com/pdarlin/cerebri_rdd2/tree/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5"
+        },
+        {
+          "branch": "docs/final-oscilloscope-comparison",
+          "commit": "8c78f97c3b29e3241043a8565e22a90ab5feee25",
+          "subject": "Verify timing results from final oscilloscope captures",
+          "url": "https://github.com/pdarlin/cerebri_rdd2/tree/8c78f97c3b29e3241043a8565e22a90ab5feee25"
+        },
+        {
+          "branch": "gpio-timing-v2",
+          "commit": "dc97bd462498d3cb18b00986079eb6817bdce125",
+          "subject": "Implement dual-channel GPIO timing measurements",
+          "url": "https://github.com/pdarlin/cerebri_rdd2/tree/dc97bd462498d3cb18b00986079eb6817bdce125"
+        },
+        {
+          "branch": "gpio_latency",
+          "commit": "5d8f389afef56e262ecda582efc723ed92728e31",
+          "subject": "Csyn serial gnss (#7)",
+          "url": "https://github.com/pdarlin/cerebri_rdd2/tree/5d8f389afef56e262ecda582efc723ed92728e31"
+        },
+        {
+          "branch": "main",
+          "commit": "4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5",
+          "subject": "Merge pull request #1 from pdarlin/docs/final-oscilloscope-comparison",
+          "url": "https://github.com/pdarlin/cerebri_rdd2/tree/4b0bd5bb6c9d32e5964f98056fdcc2a40cbad3a5"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/pdarlin/betaflight",
+      "remote_name_in_audited_checkout": "myfork",
+      "branches_before_cleanup": [
+        {
+          "branch": "myfork",
+          "commit": "b2fdc296ec446a97d832b1526c30c0d31ba684fc",
+          "subject": "Start a replacement MSP telemetry reply with a START frame (#15776)",
+          "url": "https://github.com/pdarlin/betaflight/tree/b2fdc296ec446a97d832b1526c30c0d31ba684fc"
+        },
+        {
+          "branch": "master",
+          "commit": "b2fdc296ec446a97d832b1526c30c0d31ba684fc",
+          "subject": "Start a replacement MSP telemetry reply with a START frame (#15776)",
+          "url": "https://github.com/pdarlin/betaflight/tree/b2fdc296ec446a97d832b1526c30c0d31ba684fc"
+        },
+        {
+          "branch": "tropic-gpio-timing",
+          "commit": "86d7cd376e9aa171618bbd77d42201c2257d52d7",
+          "subject": "Add GPIO timing instrumentation for Betaflight Tropic",
+          "url": "https://github.com/pdarlin/betaflight/tree/86d7cd376e9aa171618bbd77d42201c2257d52d7"
+        },
+        {
+          "branch": "imxrt-platform (local, to publish)",
+          "commit": "f3fb13cb329b5dfdd539c46c1f978af75fd7b8c4",
+          "purpose": "Historical NXP platform baseline; retain despite upstream branch rewrite."
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace",
+      "remote_name_in_audited_checkout": "origin",
+      "branches_before_cleanup": [
+        {
+          "branch": "FIRE-day1",
+          "commit": "fc2ce66791af6cba6763dd129269aa058d0742f3",
+          "subject": "Stabilize FIRE day 1 integration",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/fc2ce66791af6cba6763dd129269aa058d0742f3"
+        },
+        {
+          "branch": "origin",
+          "commit": "ab2aaa3464ade94b926cfafb8450f876385f96be",
+          "subject": "Remove corner scope badge from comparison website",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/ab2aaa3464ade94b926cfafb8450f876385f96be"
+        },
+        {
+          "branch": "agent/realtime-autopilot-workspace-updates",
+          "commit": "fc698df31445b2f49a0cc7a7317ff2cf2a456601",
+          "subject": "Integrate realtime autopilot workspace updates",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/fc698df31445b2f49a0cc7a7317ff2cf2a456601"
+        },
+        {
+          "branch": "devenv-roadmap-phase-0",
+          "commit": "9d47770397953bb0734b7e3917e26d88b1ab4f88",
+          "subject": "docs: preserve devenv roadmap and benchmarks",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/9d47770397953bb0734b7e3917e26d88b1ab4f88"
+        },
+        {
+          "branch": "devenv_refactor",
+          "commit": "40cb119074ce7c16b4b7354151d0207376615af0",
+          "subject": "Use a portable OCI registry configuration",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/40cb119074ce7c16b4b7354151d0207376615af0"
+        },
+        {
+          "branch": "devenv_refactor_no_legacy",
+          "commit": "750ccb50ae66223a2c4fcc9704d2704a37393866",
+          "subject": "Remove the final legacy workspace reference",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/750ccb50ae66223a2c4fcc9704d2704a37393866"
+        },
+        {
+          "branch": "docs/fastdyn-qemu",
+          "commit": "bfb8ab7328777ef0ee56d0e85b63db80926f23aa",
+          "subject": "Add files via upload",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/bfb8ab7328777ef0ee56d0e85b63db80926f23aa"
+        },
+        {
+          "branch": "docs/rdd2-docker-build",
+          "commit": "f645211d07da3449687aea24c4a61db78e96297a",
+          "subject": "Merge remote-tracking branch 'origin/main' into HEAD",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/f645211d07da3449687aea24c4a61db78e96297a"
+        },
+        {
+          "branch": "experiments/rdd2-baseline",
+          "commit": "c058fda8585515226296b4f476032aef6cd472a2",
+          "subject": "Document RDD2 baseline and experiment scope",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/c058fda8585515226296b4f476032aef6cd472a2"
+        },
+        {
+          "branch": "fix/workspace-ci-lint",
+          "commit": "4d15b5c561471214367758e511635ac2b2375feb",
+          "subject": "Fix workspace CI lint failures",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/4d15b5c561471214367758e511635ac2b2375feb"
+        },
+        {
+          "branch": "main",
+          "commit": "ab2aaa3464ade94b926cfafb8450f876385f96be",
+          "subject": "Remove corner scope badge from comparison website",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/ab2aaa3464ade94b926cfafb8450f876385f96be"
+        },
+        {
+          "branch": "publish-comparison-20261121",
+          "commit": "0d1bb78daaf00f4c73430f2a128a1c42a02eacb3",
+          "subject": "Publish matched CogniPilot and Betaflight simulation comparison",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/0d1bb78daaf00f4c73430f2a128a1c42a02eacb3"
+        },
+        {
+          "branch": "raw-data-nov",
+          "commit": "da043ee7b5737fcec760fad8fb13eb47f5d2f202",
+          "subject": "Document November raw-data assets and matched PWM experiment",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/da043ee7b5737fcec760fad8fb13eb47f5d2f202"
+        },
+        {
+          "branch": "use-git-submodules",
+          "commit": "ac397cfc47cf40db6df04eb493ba8fc3b32cd9ae",
+          "subject": "Pin workspace repositories as Git submodules",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/ac397cfc47cf40db6df04eb493ba8fc3b32cd9ae"
+        },
+        {
+          "branch": "use-vcs2l-manifest",
+          "commit": "5f163af8b3644cdb56f8e6cd3f28d37ec73ef447",
+          "subject": "Adopt exact vcs2l integration manifest",
+          "url": "https://github.com/An1Sura/PURT-UAS_Autonomous_Drone_Racing_Workspace/tree/5f163af8b3644cdb56f8e6cd3f28d37ec73ef447"
+        }
+      ]
+    }
+  ],
+  "preservation": "All pre-fetch branch refs backed up locally under refs/backups/fall-2026-20261217. No branch deletions or history rewrites."
+}

@@ -1,0 +1,81 @@
+{
+  "audit_date": "2026-12-17",
+  "items": [
+    {
+      "path": "expo-poster-2026.pdf",
+      "source_filename": "VIP PURT-UAS ADR Fall Undergraduate Research Expo 2026.pdf",
+      "bytes": 531673,
+      "sha256": "5ac12f6e82f88b4fe12c572207bb482b5808d7679f074244eb02cfb51a61a912",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "cognipilot_gpio_stat.png",
+      "source_filename": "cognipilot_gpio_stat.png",
+      "bytes": 30802,
+      "sha256": "baf88ee0b1278f42134d0271903fc568b2a690172d589a3ad49bf901b9984423",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "cognipilot_wave.png",
+      "source_filename": "cognipilot_wave.png",
+      "bytes": 22803,
+      "sha256": "6dda28647940b33e82f9015ba4d847d4ec6ca064e1dae93339aa016b6d22f59f",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "betaflight_stats.png",
+      "source_filename": "betaflight_stats.png",
+      "bytes": 29937,
+      "sha256": "1010c94c37481ddd0649407f39ec508104e1f88499e2fec904c23e264e1d9692",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "betaflight_wave1.png",
+      "source_filename": "betaflight_wave1.png",
+      "bytes": 21453,
+      "sha256": "040d6e4cba681b2bfebdc8eca57f49c1042ccd6c956b66524029aa3b848d7e81",
+      "status": "original recovered artifact; capture-to-image identity unavailable"
+    },
+    {
+      "path": "rdd2-baseline-results/run-1.json",
+      "sha256": "c21b754042e971f742ef1eeb45aa8012066f6baf24d01077bf6491a00132c9eb",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "rdd2-baseline-results/run-2.json",
+      "sha256": "dbeb65ca935350cbb2986e6f8fe1d48b6a0dcb530fb09bfa69511897b90c7c2a",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "rdd2-baseline-results/run-3.json",
+      "sha256": "4f4557da3141d8ea31204c155d89826f4b162f071ba9e62d9ea146de7608b3da",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "rdd2-baseline-results/run-4.json",
+      "sha256": "562b4d418c4ac9da5b226d6bf4e9086ac460600ec7c434dfa6756ec012176596",
+      "status": "original summary JSON; no embedded source pin or run date"
+    },
+    {
+      "path": "rdd2-baseline-results/run-5.json",
+      "sha256": "6e36799a2ccc1c2155beb42861ee163d79ddc3a7638f9feb6604929b6728052e",
+      "status": "original summary JSON; no embedded source pin or run date"
+    }
+  ],
+  "transcriptions": [
+    "november-scope-statistics.csv"
+  ],
+  "scope_header": "Keysight MSO-X 3014T, November 16 2026",
+  "missing": [
+    "final presentation source",
+    "scope_1.bin",
+    "scope_5.bin",
+    "scope_7.bin",
+    "scope settings exports",
+    "cognipilot1.SVDat",
+    "cognipilot_measurement1.csv",
+    "custom RTT event export",
+    "full-NOR recovery backups"
+  ],
+  "note": "Counts and Std Dev are transcribed scope labels. No raw samples are reconstructed. Existing continuous plots and SystemView reports remain in docs/research/hardware-timing."
+}
